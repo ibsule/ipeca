@@ -1,0 +1,62 @@
+package org.ibs.policytransactions.domain.policy;
+
+import org.ibs.policytransactions.domain.money.Money;
+import org.ibs.policytransactions.domain.premium.MotorRatingRule;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
+
+public record PolicySnapshot(
+        UUID policyId,
+        long version,
+        CoveragePeriod period,
+        List<InsuredVehicle> vehicles,
+        MotorRatingRule ratingRule
+) {
+
+    public PolicySnapshot {
+        Objects.requireNonNull(policyId, "policyId must not be null");
+        Objects.requireNonNull(period, "period must not be null");
+        Objects.requireNonNull(vehicles, "vehicles must not be null");
+        Objects.requireNonNull(ratingRule, "ratingRule must not be null");
+
+        if (version < 1) {
+            throw new IllegalArgumentException(
+                    "version must be at least 1"
+            );
+        }
+
+        if (!period.endExclusive().equals(
+                period.startInclusive().plusYears(1)
+        )) {
+            throw new IllegalArgumentException(
+                    "policy term must be one calendar year"
+            );
+        }
+
+        vehicles = List.copyOf(vehicles);
+
+        if (vehicles.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "policy must contain at least one vehicle"
+            );
+        }
+
+        Set<UUID> itemIds = new HashSet<>();
+
+        for (InsuredVehicle vehicle : vehicles) {
+            if (!itemIds.add(vehicle.itemId())) {
+                throw new IllegalArgumentException(
+                        "duplicate vehicle itemId: " + vehicle.itemId()
+                );
+            }
+        }
+    }
+
+    public Money fullTermPremium() {
+        return ratingRule.calculateFullTermPremium(vehicles);
+    }
+}
