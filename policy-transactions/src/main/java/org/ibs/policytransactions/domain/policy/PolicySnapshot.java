@@ -9,6 +9,18 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
+/**
+ * The coverage and pricing inputs for one policy version. Each snapshot
+ * carries the original term and pinned rating rule so its premium can be
+ * reproduced later. A defensive copy of the vehicle list protects the
+ * snapshot from subsequent changes to the supplied list.
+ *
+ * @param policyId the identifier shared by all versions of the policy
+ * @param version the version number, starting at one
+ * @param period the original term, ending one calendar year after inception
+ * @param vehicles the nonempty list of insured vehicles with unique item IDs
+ * @param ratingRule the rule pinned to the policy
+ */
 public record PolicySnapshot(
         UUID policyId,
         long version,

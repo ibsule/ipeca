@@ -8,6 +8,12 @@ import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.Objects;
 
+/**
+ * Splits a fixed premium based on the share of calendar days that have
+ * elapsed. Earned premium rounds to the nearest kobo using {@code HALF_UP}.
+ * Unearned premium is the difference between the original premium and
+ * the rounded earned amount, so the two portions add up to the original.
+ */
 public final class ProRataPremiumCalculator {
 
     public PremiumBreakdown calculate(

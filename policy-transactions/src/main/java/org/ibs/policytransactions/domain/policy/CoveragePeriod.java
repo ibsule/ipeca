@@ -5,7 +5,12 @@ import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 
 /**
- * A coverage interval with an inclusive start and an exclusive end.
+ * A coverage period that includes its start date and excludes its end date.
+ * A period ending on 20 July covers through 19 July. Measuring on 20 July
+ * gives the full elapsed day count and zero remaining days.
+ *
+ * @param startInclusive the first covered day
+ * @param endExclusive the first day after coverage, strictly after the start
  */
 public record CoveragePeriod(
         LocalDate startInclusive,

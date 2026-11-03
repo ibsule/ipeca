@@ -8,7 +8,16 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * A proposed sum-insured change, before accounting and finalization.
+ * A proposed change to one vehicle's sum insured from the start of the
+ * effective date. {@link #proposedSnapshot()} produces the next policy
+ * version with the same policy ID, term, and rating rule.
+ *
+ * @param endorsementId the identifier of the proposed change
+ * @param before the policy version on which the proposal is based
+ * @param effectiveDate the first day under the proposed terms, strictly
+ *        after inception and before expiry
+ * @param itemId the existing vehicle to update
+ * @param newSumInsured a positive amount different from the current amount
  */
 public record SumInsuredEndorsement(
         UUID endorsementId,

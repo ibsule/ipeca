@@ -4,6 +4,13 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
 
+/**
+ * A signed amount in Nigerian naira. Amounts have two decimal places,
+ * so {@code 100} and {@code 100.00} compare equal. Construction rejects
+ * fractions of a kobo to keep rounding explicit in the calculation.
+ *
+ * @param amount the amount in naira, expressed in whole kobos
+ */
 public record Money(BigDecimal amount) {
 
     public Money {
