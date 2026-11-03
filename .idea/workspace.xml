@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$/policy-transactions">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <task path="$PROJECT_DIR$/policy-transactions">
+          <activation />
+        </task>
+        <projects_view>
+          <tree_state>
+            <expand />
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.5778849310547427" />
+      <entry key="MS500" value="2.558960023337527" />
+      <entry key="S2" value="3.149112479438399" />
+      <entry key="S5" value="4.597037313854637" />
+      <entry key="S10" value="6.285585599819555" />
+      <entry key="S30" value="8.62564468377126" />
+      <entry key="S60" value="11.03807241235703" />
+      <entry key="M2" value="15.219780439046131" />
+      <entry key="M5" value="20.767818222345785" />
+      <entry key="M10" value="23.551326769669473" />
+      <entry key="M15" value="24.61962807386189" />
+      <entry key="M30" value="25.767175406215994" />
+      <entry key="H1" value="26.37253352187136" />
+      <entry key="H2" value="26.683452299671593" />
+      <entry key="H4" value="26.84101606721292" />
+      <entry key="D1" value="26.97340350151178" />
+      <entry key="W1" value="26.996198064153234" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.519096284078431" />
+      <entry key="MS500" value="2.5353539292991245" />
+      <entry key="S2" value="3.1403547727757277" />
+      <entry key="S5" value="4.582743927876527" />
+      <entry key="S10" value="6.269662230699872" />
+      <entry key="S30" value="8.61579633903014" />
+      <entry key="S60" value="11.030876403261635" />
+      <entry key="M2" value="15.214261893074152" />
+      <entry key="M5" value="20.764598819958074" />
+      <entry key="M10" value="23.549463788275606" />
+      <entry key="M15" value="24.618321323143498" />
+      <entry key="M30" value="25.76648725801457" />
+      <entry key="H1" value="26.3721802780648" />
+      <entry key="H2" value="26.683273323191813" />
+      <entry key="H4" value="26.84092598239277" />
+      <entry key="D1" value="26.973388403835223" />
+      <entry key="W1" value="26.996195905287475" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3LbIDFkeo5G9MHuDEPnokOwnbMn" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.Build policy-transactions.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.IpecaApplication.executor": "Run",
+    "Spring Boot.PolicyTransactionsApplication (1).executor": "Run",
+    "Spring Boot.PolicyTransactionsApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Artifacts",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="PolicyTransactionsApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <module name="policy-transactions" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.ibs.policytransactions.PolicyTransactionsApplication" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.ibs.policytransactions.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Spring Boot.PolicyTransactionsApplication" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="" />
+      <created>1793716219037</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1793716219037</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
