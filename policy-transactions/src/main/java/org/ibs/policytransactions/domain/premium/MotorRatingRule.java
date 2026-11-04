@@ -68,6 +68,6 @@ public record MotorRatingRule(
             totalSumInsured = totalSumInsured.add(vehicle.sumInsured().amount());
         }
 
-        return totalSumInsured;
+        return totalSumInsured.multiply(rate);
     }
 }
