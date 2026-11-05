@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: policy-accounting
+  flyway:
+    enabled: false

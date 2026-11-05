@@ -1,0 +1,17 @@
+server:
+  address: 127.0.0.1
+  port: 8081
+
+spring:
+  application:
+    name: policy-accounting
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5433/ipeca_policy_accounting
+    username: ipeca_accounting_app
+    password: ipeca-local-app
+  flyway:
+    enabled: true
+    user: ipeca_accounting_migrator
+    password: ipeca-local-migrator
+    default-schema: policy_accounting
+    create-schemas: false
