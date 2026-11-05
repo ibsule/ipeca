@@ -4,11 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/domain/policy/PolicySnapshot.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/domain/policy/PolicySnapshot.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/domain/policy/SumInsuredEndorsement.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/domain/policy/SumInsuredEndorsement.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/domain/premium/PremiumTimelineCalculator.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/domain/premium/PremiumTimelineCalculator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/policy-transactions/src/test/java/org/ibs/policytransactions/domain/premium/PremiumTimelineCalculatorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/test/java/org/ibs/policytransactions/domain/premium/PremiumTimelineCalculatorTest.java" afterDir="false" />
+    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="feat(policy-transactions): add policy cancellation and vehicle endorcement pricing">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/resources/application.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -60,61 +59,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2285856334596614" />
-      <entry key="MS500" value="2.794139518388775" />
-      <entry key="S2" value="8.253818168843022" />
-      <entry key="S5" value="17.646185388177155" />
-      <entry key="S10" value="29.008065086738302" />
-      <entry key="S30" value="56.475383011387564" />
-      <entry key="S60" value="76.27499005026833" />
-      <entry key="M2" value="92.1268468976534" />
-      <entry key="M5" value="104.78241538073404" />
-      <entry key="M10" value="109.68936993777938" />
-      <entry key="M15" value="111.41274568200876" />
-      <entry key="M30" value="113.18290932351093" />
-      <entry key="H1" value="114.18722733789252" />
-      <entry key="H2" value="116.29770613963507" />
-      <entry key="H4" value="133.2434016598308" />
-      <entry key="D1" value="475.44969071393257" />
-      <entry key="W1" value="741.9803100692747" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0000000165803145" />
+      <entry key="M2" value="1.0003866305579177" />
+      <entry key="M5" value="1.1852119162796315" />
+      <entry key="M10" value="3.2072963015303495" />
+      <entry key="M15" value="6.8360084196399855" />
+      <entry key="M30" value="17.69308816754894" />
+      <entry key="H1" value="29.96939370660987" />
+      <entry key="H2" value="39.51796466341026" />
+      <entry key="H4" value="49.91129895505263" />
+      <entry key="D1" value="322.9815249049283" />
+      <entry key="W1" value="736.9771363329323" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="1.0880916112939191E-280" />
-      <entry key="S60" value="1.0435536161635331E-140" />
-      <entry key="M2" value="1.0509054180572826E-70" />
-      <entry key="M5" value="1.3791445670458969E-28" />
-      <entry key="M10" value="1.865235748609129E-14" />
-      <entry key="M15" value="9.947408804890137E-10" />
-      <entry key="M30" value="5.411001633765799E-5" />
-      <entry key="H1" value="0.012729584129728855" />
-      <entry key="H2" value="0.2328065363941328" />
-      <entry key="H4" value="2.5782380920547703" />
-      <entry key="D1" value="49.632280175383244" />
-      <entry key="W1" value="85.76275803939902" />
+      <entry key="S2" value="1.166540261996418E-254" />
+      <entry key="S5" value="2.6715290009483575E-102" />
+      <entry key="S10" value="1.634481263566015E-51" />
+      <entry key="S30" value="1.177949436742801E-17" />
+      <entry key="S60" value="3.43212679943909E-9" />
+      <entry key="M2" value="5.8584356268880256E-5" />
+      <entry key="M5" value="0.020282088101881132" />
+      <entry key="M10" value="0.14241519617611434" />
+      <entry key="M15" value="0.27271198319539813" />
+      <entry key="M30" value="0.5222183290496402" />
+      <entry key="H1" value="0.7226467721449003" />
+      <entry key="H2" value="0.8503747611819025" />
+      <entry key="H4" value="1.0127527054814305" />
+      <entry key="D1" value="29.399702036841674" />
+      <entry key="W1" value="80.19207635308" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.1937004596269325" />
-      <entry key="MS500" value="2.777266707113746" />
-      <entry key="S2" value="8.240824606710582" />
-      <entry key="S5" value="17.634024004760438" />
-      <entry key="S10" value="28.997450386263306" />
-      <entry key="S30" value="56.46638450809299" />
-      <entry key="S60" value="76.26785161225983" />
-      <entry key="M2" value="92.12211414285947" />
-      <entry key="M5" value="104.78013344238038" />
-      <entry key="M10" value="109.68815204189508" />
-      <entry key="M15" value="111.41191562390698" />
-      <entry key="M30" value="113.18253902591574" />
-      <entry key="H1" value="114.19973770360339" />
-      <entry key="H2" value="116.53035820021313" />
-      <entry key="H4" value="135.8212264824163" />
-      <entry key="D1" value="525.0806017620341" />
-      <entry key="W1" value="827.7427259254598" />
+      <entry key="MS100" value="0.9592641193252643" />
+      <entry key="MS500" value="0.9917167307382933" />
+      <entry key="S2" value="0.9979227189990506" />
+      <entry key="S5" value="0.999168569213607" />
+      <entry key="S10" value="0.9995841981612189" />
+      <entry key="S30" value="0.9998613801725043" />
+      <entry key="S60" value="0.9999307075465195" />
+      <entry key="M2" value="1.000409246316753" />
+      <entry key="M5" value="1.2052914024913122" />
+      <entry key="M10" value="3.348963585463491" />
+      <entry key="M15" value="7.10767336130082" />
+      <entry key="M30" value="18.214137871010614" />
+      <entry key="H1" value="30.691141911783262" />
+      <entry key="H2" value="40.367777556409216" />
+      <entry key="H4" value="50.92372244669511" />
+      <entry key="D1" value="352.3803854322653" />
+      <entry key="W1" value="817.1688883280153" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -151,8 +150,10 @@
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "project.structure.last.edited": "Artifacts",
@@ -164,6 +165,9 @@
   <component name="RecentsManager">
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
     </key>
     <key name="CreateTestDialog.RecentsKey">
       <recent name="org.ibs.policytransactions.domain.premium" />
@@ -211,5 +215,10 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="add policy cancellation and vehicle endorcement pricing" />
+    <MESSAGE value="feat(policy-transactions): add policy cancellation and vehicle endorcement pricing" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(policy-transactions): add policy cancellation and vehicle endorcement pricing" />
   </component>
 </project>

@@ -1,0 +1,7 @@
+spring:
+  flyway:
+    enabled: true
+    user: ipeca_policy_migrator
+    password: ${IPECA_DB_MIGRATOR_PASSWORD}
+    default-schema: policy_transactions
+    create-schemas: false

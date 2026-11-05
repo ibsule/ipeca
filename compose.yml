@@ -1,0 +1,31 @@
+services:
+  policy-db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ipeca_policy_transactions
+      POSTGRES_PASSWORD_FILE: /run/secrets/policy_db_bootstrap
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - policy-db-data:/var/lib/postgresql
+      - ./infra/postgres/01-bootstrap-policy.sh:/docker-entrypoint-initdb.d/01-bootstrap-policy.sh:ro
+    secrets:
+      - policy_db_bootstrap
+      - policy_db_migrator
+      - policy_db_runtime
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "ipeca_policy_app", "-d", "ipeca_policy_transactions"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  policy-db-data:
+
+secrets:
+  policy_db_bootstrap:
+    file: ./.secrets/policy-db-bootstrap.txt
+  policy_db_migrator:
+    file: ./.secrets/policy-db-migrator.txt
+  policy_db_runtime:
+    file: ./.secrets/policy-db-runtime.txt

@@ -1,3 +1,9 @@
 spring:
   application:
     name: policy-transactions
+  datasource:
+    url: ${IPECA_DB_URL}
+    username: ipeca_policy_app
+    password: ${IPECA_DB_PASSWORD}
+  flyway:
+    enabled: false
