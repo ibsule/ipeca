@@ -1,5 +1,6 @@
 package org.ibs.policytransactions.persistence;
 
+import org.ibs.policytransactions.application.PolicyActor;
 import org.ibs.policytransactions.application.PolicyOperation;
 import org.ibs.policytransactions.domain.money.Money;
 import org.ibs.policytransactions.domain.policy.PolicySnapshot;
@@ -30,25 +31,29 @@ public class PolicyIssuanceStore {
     }
 
     /** Claims the key, or leaves its existing owner in place on a replay. */
-    public boolean claim(String key, String fingerprint, UUID operationId) {
+    public boolean claim(PolicyActor actor, String key, String fingerprint, UUID operationId) {
         return jdbc.sql("""
                 INSERT INTO policy_transactions.issuance_idempotency
-                    (request_key, request_fingerprint, operation_id)
-                VALUES (:key, :fingerprint, :operationId)
-                ON CONFLICT (request_key) DO NOTHING
+                    (actor_issuer, actor_subject, request_key, request_fingerprint, operation_id)
+                VALUES (:issuer, :subject, :key, :fingerprint, :operationId)
+                ON CONFLICT (actor_issuer, actor_subject, request_key) DO NOTHING
                 """)
+                .param("issuer", actor.issuer())
+                .param("subject", actor.subject())
                 .param("key", key)
                 .param("fingerprint", fingerprint)
                 .param("operationId", operationId)
                 .update() == 1;
     }
 
-    public KeyClaim existingClaim(String key) {
+    public KeyClaim existingClaim(PolicyActor actor, String key) {
         return jdbc.sql("""
                 SELECT request_fingerprint, operation_id
                 FROM policy_transactions.issuance_idempotency
-                WHERE request_key = :key
+                WHERE actor_issuer = :issuer AND actor_subject = :subject AND request_key = :key
                 """)
+                .param("issuer", actor.issuer())
+                .param("subject", actor.subject())
                 .param("key", key)
                 .query((rs, row) -> new KeyClaim(
                         rs.getString("request_fingerprint"),
@@ -56,7 +61,9 @@ public class PolicyIssuanceStore {
                 .single();
     }
 
-    public void insert(PolicyOperation operation, PolicySnapshot snapshot, PremiumCalculation evidence) {
+    public void insert(
+            PolicyActor actor, PolicyOperation operation, PolicySnapshot snapshot, PremiumCalculation evidence
+    ) {
         jdbc.sql("""
                 INSERT INTO policy_transactions.policies (policy_id)
                 VALUES (:policyId)
@@ -76,11 +83,11 @@ public class PolicyIssuanceStore {
         jdbc.sql("""
                 INSERT INTO policy_transactions.policy_operations (
                     operation_id, policy_id, candidate_version, operation_type, status,
-                    effective_date, accepted_at, adjustment, calculation_evidence
+                    effective_date, accepted_at, adjustment, calculation_evidence, actor_issuer, actor_subject
                 )
                 VALUES (
                     :operationId, :policyId, :version, 'ISSUE', :status,
-                    :effectiveDate, :acceptedAt, :adjustment, CAST(:evidence AS jsonb)
+                    :effectiveDate, :acceptedAt, :adjustment, CAST(:evidence AS jsonb), :issuer, :subject
                 )
                 """)
                 .param("operationId", operation.operationId())
@@ -91,16 +98,21 @@ public class PolicyIssuanceStore {
                 .param("acceptedAt", operation.acceptedAt().atOffset(ZoneOffset.UTC))
                 .param("adjustment", operation.adjustment().amount())
                 .param("evidence", json.writeValueAsString(evidence))
+                .param("issuer", actor.issuer())
+                .param("subject", actor.subject())
                 .update();
     }
 
-    public Optional<PolicyOperation> findOperation(UUID operationId) {
+    public Optional<PolicyOperation> findOperation(PolicyActor actor, UUID operationId) {
         return jdbc.sql("""
                 SELECT operation_id, policy_id, candidate_version, status,
                        effective_date, accepted_at, adjustment
                 FROM policy_transactions.policy_operations
                 WHERE operation_id = :operationId
+                  AND actor_issuer = :issuer AND actor_subject = :subject
                 """)
+                .param("issuer", actor.issuer())
+                .param("subject", actor.subject())
                 .param("operationId", operationId)
                 .query((rs, row) -> new PolicyOperation(
                         rs.getObject("operation_id", UUID.class),

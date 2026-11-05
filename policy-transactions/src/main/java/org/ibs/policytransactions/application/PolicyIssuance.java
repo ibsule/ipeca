@@ -47,7 +47,9 @@ public class PolicyIssuance {
 
     /** Reserves the request key and persists the candidate in one transaction. */
     @Transactional(isolation = Isolation.READ_COMMITTED)
-    public PolicyOperation issue(String key, LocalDate effectiveDate, List<InsuredVehicle> vehicles) {
+    public PolicyOperation issue(
+            PolicyActor actor, String key, LocalDate effectiveDate, List<InsuredVehicle> vehicles
+    ) {
         if (key == null || !key.matches("[!-~]{1,128}")) {
             throw new IllegalArgumentException("Idempotency-Key must contain 1 to 128 visible ASCII characters");
         }
@@ -61,12 +63,12 @@ public class PolicyIssuance {
         String fingerprint = fingerprint(effectiveDate, orderedVehicles);
         UUID operationId = UUID.randomUUID();
 
-        if (!store.claim(key, fingerprint, operationId)) {
-            PolicyIssuanceStore.KeyClaim claim = store.existingClaim(key);
+        if (!store.claim(actor, key, fingerprint, operationId)) {
+            PolicyIssuanceStore.KeyClaim claim = store.existingClaim(actor, key);
             if (!claim.fingerprint().equals(fingerprint)) {
                 throw new IdempotencyConflict();
             }
-            return store.findOperation(claim.operationId()).orElseThrow();
+            return store.findOperation(actor, claim.operationId()).orElseThrow();
         }
 
         Instant acceptedAt = clock.instant().truncatedTo(ChronoUnit.MICROS);
@@ -83,12 +85,12 @@ public class PolicyIssuance {
                 operationId, candidate.policyId(), candidate.version(), "PENDING_ACCOUNTING",
                 effectiveDate, acceptedAt, evidence.adjustment()
         );
-        store.insert(operation, candidate, evidence);
+        store.insert(actor, operation, candidate, evidence);
         return operation;
     }
 
-    public Optional<PolicyOperation> findOperation(UUID operationId) {
-        return store.findOperation(operationId);
+    public Optional<PolicyOperation> findOperation(PolicyActor actor, UUID operationId) {
+        return store.findOperation(actor, operationId);
     }
 
     private static String fingerprint(LocalDate effectiveDate, List<InsuredVehicle> vehicles) {

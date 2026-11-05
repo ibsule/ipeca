@@ -1,5 +1,6 @@
 package org.ibs.policytransactions.web;
 
+import org.ibs.policytransactions.application.PolicyActor;
 import org.ibs.policytransactions.application.PolicyIssuance;
 import org.ibs.policytransactions.application.PolicyOperation;
 import org.ibs.policytransactions.domain.money.Money;
@@ -8,6 +9,8 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,8 +26,8 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Exposes the local issuance endpoint and operation status while the API
- * awaits authentication and authorization.
+ * Accepts issuance requests and returns operation receipts for the
+ * authenticated caller.
  */
 @Profile("local")
 @RestController
@@ -38,6 +41,7 @@ public class PolicyIssuanceController {
 
     @PostMapping("/policies")
     public ResponseEntity<OperationResponse> issue(
+            @AuthenticationPrincipal Jwt jwt,
             @RequestHeader("Idempotency-Key") String key,
             @RequestBody IssueRequest request
     ) {
@@ -47,15 +51,15 @@ public class PolicyIssuanceController {
         List<InsuredVehicle> vehicles = request.vehicles().stream()
                 .map(PolicyIssuanceController::insuredVehicle)
                 .toList();
-        PolicyOperation operation = issuance.issue(key, request.effectiveDate(), vehicles);
+        PolicyOperation operation = issuance.issue(actor(jwt), key, request.effectiveDate(), vehicles);
         return ResponseEntity.accepted()
                 .location(URI.create("/operations/" + operation.operationId()))
                 .body(OperationResponse.from(operation));
     }
 
     @GetMapping("/operations/{id}")
-    public ResponseEntity<OperationResponse> operation(@PathVariable UUID id) {
-        return ResponseEntity.of(issuance.findOperation(id).map(OperationResponse::from));
+    public ResponseEntity<OperationResponse> operation(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
+        return ResponseEntity.of(issuance.findOperation(actor(jwt), id).map(OperationResponse::from));
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
@@ -66,6 +70,10 @@ public class PolicyIssuanceController {
     @ExceptionHandler(PolicyIssuance.IdempotencyConflict.class)
     ProblemDetail idempotencyConflict(PolicyIssuance.IdempotencyConflict exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
+    }
+
+    private static PolicyActor actor(Jwt jwt) {
+        return new PolicyActor(jwt.getClaimAsString("iss"), jwt.getSubject());
     }
 
     private static InsuredVehicle insuredVehicle(VehicleRequest vehicle) {
