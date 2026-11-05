@@ -4,10 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="feat(policy-transactions): add policy cancellation and vehicle endorcement pricing">
-      <change beforePath="$PROJECT_DIR$/compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/policy-transactions/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/resources/application-local.yml" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/resources/application-local.yml" afterDir="false" />
+    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="chore: protect policy issuance and scope retries to the authenticated caller">
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/application/PolicyIssuance.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/persistence/PolicyIssuanceStore.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/security/PolicyApiSecurity.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/security/PolicyApiSecurity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/web/PolicyIssuanceController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/test/java/org/ibs/policytransactions/PolicyIssuanceIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/test/java/org/ibs/policytransactions/PolicyIssuanceIntegrationTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -59,61 +61,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.016613359234932" />
-      <entry key="MS500" value="1.7593398382631278" />
-      <entry key="S2" value="2.5691560114845213" />
-      <entry key="S5" value="2.8149605742454606" />
-      <entry key="S10" value="2.9052225802701166" />
-      <entry key="S30" value="2.967892020686366" />
-      <entry key="S60" value="2.983880690366215" />
-      <entry key="M2" value="2.9919243203017" />
-      <entry key="M5" value="3.019510123043835" />
-      <entry key="M10" value="3.9627679019584883" />
-      <entry key="M15" value="6.55245102701498" />
-      <entry key="M30" value="18.072749718924346" />
-      <entry key="H1" value="37.90869867881838" />
-      <entry key="H2" value="58.565402049797335" />
-      <entry key="H4" value="77.63512997610981" />
-      <entry key="D1" value="353.9028411389146" />
-      <entry key="W1" value="775.5026367644422" />
+      <entry key="MS100" value="1.0000000000000002" />
+      <entry key="MS500" value="1.0011098164965164" />
+      <entry key="S2" value="1.3858348594678551" />
+      <entry key="S5" value="2.309740136479996" />
+      <entry key="S10" value="2.9792924835018115" />
+      <entry key="S30" value="3.612471754419644" />
+      <entry key="S60" value="3.905557370000001" />
+      <entry key="M2" value="4.818154155374864" />
+      <entry key="M5" value="7.507314571103302" />
+      <entry key="M10" value="10.13127521919826" />
+      <entry key="M15" value="12.936523462395911" />
+      <entry key="M30" value="24.010889675302924" />
+      <entry key="H1" value="43.886728791521804" />
+      <entry key="H2" value="65.4938519552755" />
+      <entry key="H4" value="85.60763325858511" />
+      <entry key="D1" value="362.407727838791" />
+      <entry key="W1" value="785.03669801434" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
-      <entry key="S10" value="1.8346134617092493E-170" />
-      <entry key="S30" value="2.6374335431649845E-57" />
-      <entry key="S60" value="5.135594944273727E-29" />
-      <entry key="M2" value="7.16630654122032E-15" />
-      <entry key="M5" value="2.198457895649128E-6" />
-      <entry key="M10" value="0.0014827197630196767" />
-      <entry key="M15" value="0.01300287489800565" />
-      <entry key="M30" value="0.11403014907473226" />
-      <entry key="H1" value="0.3376835134286749" />
-      <entry key="H2" value="0.5813025891380407" />
-      <entry key="H4" value="0.8373352215551187" />
-      <entry key="D1" value="28.482334782375503" />
-      <entry key="W1" value="79.82973642021275" />
+      <entry key="S10" value="3.6382020066119222E-186" />
+      <entry key="S30" value="1.5380210154449142E-62" />
+      <entry key="S60" value="1.2401697526729618E-31" />
+      <entry key="M2" value="3.521604396681943E-16" />
+      <entry key="M5" value="6.587129885390227E-7" />
+      <entry key="M10" value="8.116113531358602E-4" />
+      <entry key="M15" value="0.008700924676188193" />
+      <entry key="M30" value="0.09327874718384783" />
+      <entry key="H1" value="0.3054157039649476" />
+      <entry key="H2" value="0.5528317921625754" />
+      <entry key="H4" value="0.8165724742458185" />
+      <entry key="D1" value="28.36339084880594" />
+      <entry key="W1" value="79.78202614117517" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.07129549063632562" />
-      <entry key="MS500" value="1.3144441014732104" />
-      <entry key="S2" value="2.43159604638534" />
-      <entry key="S5" value="2.7574065686513096" />
-      <entry key="S10" value="2.876005530636226" />
-      <entry key="S30" value="2.9580534429589127" />
-      <entry key="S60" value="2.9789488437194764" />
-      <entry key="M2" value="2.989455248947861" />
-      <entry key="M5" value="3.0185220904945775" />
-      <entry key="M10" value="3.963709943926216" />
-      <entry key="M15" value="6.564984519513894" />
-      <entry key="M30" value="18.18620256724154" />
-      <entry key="H1" value="38.24573265364036" />
-      <entry key="H2" value="59.14617861067159" />
-      <entry key="H4" value="78.47211348147867" />
-      <entry key="D1" value="382.3843460441764" />
-      <entry key="W1" value="855.3320481666527" />
+      <entry key="MS100" value="0.9794202975869271" />
+      <entry key="MS500" value="0.9969521249000703" />
+      <entry key="S2" value="1.3841984657701671" />
+      <entry key="S5" value="2.3085280433788093" />
+      <entry key="S10" value="2.978486495839193" />
+      <entry key="S30" value="3.6121402257993886" />
+      <entry key="S60" value="3.9053630487008713" />
+      <entry key="M2" value="4.817913467794519" />
+      <entry key="M5" value="7.506941424919553" />
+      <entry key="M10" value="10.131741885200135" />
+      <entry key="M15" value="12.944874612568455" />
+      <entry key="M30" value="24.10367660307965" />
+      <entry key="H1" value="44.19154675603564" />
+      <entry key="H2" value="66.04617822229088" />
+      <entry key="H4" value="86.42386007524954" />
+      <entry key="D1" value="390.77029182775937" />
+      <entry key="W1" value="864.8183992675986" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -219,6 +221,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="add policy cancellation and vehicle endorcement pricing" />
     <MESSAGE value="feat(policy-transactions): add policy cancellation and vehicle endorcement pricing" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(policy-transactions): add policy cancellation and vehicle endorcement pricing" />
+    <MESSAGE value="chore: configure policy transactions to validate keycloak tokens" />
+    <MESSAGE value="chore: protect policy issuance and scope retries to the authenticated caller" />
+    <option name="LAST_COMMIT_MESSAGE" value="chore: protect policy issuance and scope retries to the authenticated caller" />
   </component>
 </project>

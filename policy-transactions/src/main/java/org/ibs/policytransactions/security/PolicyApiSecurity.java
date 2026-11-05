@@ -30,7 +30,9 @@ class PolicyApiSecurity {
 
     private static final String ISSUE = "policy.issue";
     private static final String READ = "policy.read";
-    private static final Set<String> API_ROLES = Set.of(ISSUE, READ);
+    private static final String ENDORSE = "policy.endorse";
+    private static final String CANCEL = "policy.cancel";
+    private static final Set<String> API_ROLES = Set.of(ISSUE, READ, ENDORSE, CANCEL);
 
     @Bean
     SecurityFilterChain policySecurity(HttpSecurity http) throws Exception {
@@ -43,7 +45,9 @@ class PolicyApiSecurity {
                 .authorizeHttpRequests(requests -> requests
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.POST, "/policies").hasAuthority(ISSUE)
-                        .requestMatchers(HttpMethod.GET, "/operations/*").hasAuthority(READ)
+                        .requestMatchers(HttpMethod.POST, "/policies/*/endorsements").hasAuthority(ENDORSE)
+                        .requestMatchers(HttpMethod.POST, "/policies/*/cancellations").hasAuthority(CANCEL)
+                        .requestMatchers(HttpMethod.GET, "/operations/*", "/policies/*").hasAuthority(READ)
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(resourceServer -> resourceServer
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))

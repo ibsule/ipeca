@@ -11,14 +11,18 @@ import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.SignedJWT;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -29,6 +33,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -42,6 +47,7 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.mockito.Mockito.when;
 
 @ActiveProfiles("local")
 @SpringBootTest(
@@ -50,6 +56,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 )
 class PolicyIssuanceIntegrationTest {
 
+    private static final LocalDate INCEPTION = LocalDate.of(2027, 1, 1);
     private static final String ISSUER = "https://issuer.ipeca.test/realms/ipeca";
     private static final String AUDIENCE = "policy-transactions";
     private static final RSAKey SIGNING_KEY = signingKey();
@@ -78,11 +85,28 @@ class PolicyIssuanceIntegrationTest {
     @Autowired
     private JdbcClient jdbc;
 
+    @MockitoBean
+    private Clock clock;
+
+    @Value("${spring.flyway.url:${spring.datasource.url}}")
+    private String migrationUrl;
+
+    @Value("${spring.flyway.user}")
+    private String migrationUser;
+
+    @Value("${spring.flyway.password}")
+    private String migrationPassword;
+
+    @BeforeEach
+    void startAtInception() {
+        businessDate(INCEPTION);
+    }
+
     @Test
     void concurrentRetriesReturnOnePendingOperationAndPersistItsEvidence() throws Exception {
         String key = UUID.randomUUID().toString();
         UUID vehicle = UUID.randomUUID();
-        LocalDate effectiveDate = LocalDate.now(ZoneId.of("Africa/Lagos"));
+        LocalDate effectiveDate = INCEPTION;
         String caller = policyToken("first-caller");
 
         try (HttpClient client = HttpClient.newHttpClient()) {
@@ -141,7 +165,7 @@ class PolicyIssuanceIntegrationTest {
     void rejectedIssuanceRollsBackItsKeyClaim() throws Exception {
         String key = UUID.randomUUID().toString();
         UUID vehicle = UUID.randomUUID();
-        LocalDate today = LocalDate.now(ZoneId.of("Africa/Lagos"));
+        LocalDate today = INCEPTION;
         String caller = policyToken("first-caller");
 
         try (HttpClient client = HttpClient.newHttpClient()) {
@@ -150,7 +174,7 @@ class PolicyIssuanceIntegrationTest {
                     HttpResponse.BodyHandlers.ofString());
             assertEquals(400, rejected.statusCode());
             assertEquals(0L, jdbc.sql("""
-                    SELECT count(*) FROM policy_transactions.issuance_idempotency
+                    SELECT count(*) FROM policy_transactions.policy_request_keys
                     WHERE request_key = :key
                     """).param("key", key).query(Long.class).single());
 
@@ -165,7 +189,7 @@ class PolicyIssuanceIntegrationTest {
     void callerCanReuseAnotherCallersKeyWithoutSeeingTheirOperation() throws Exception {
         String key = UUID.randomUUID().toString();
         UUID vehicle = UUID.randomUUID();
-        LocalDate today = LocalDate.now(ZoneId.of("Africa/Lagos"));
+        LocalDate today = INCEPTION;
         String firstCaller = policyToken("first-caller");
         String secondCaller = policyToken("second-caller");
 
@@ -192,7 +216,7 @@ class PolicyIssuanceIntegrationTest {
     void rejectsMissingTokensAndChecksEachEndpointsRole() throws Exception {
         String key = UUID.randomUUID().toString();
         UUID vehicle = UUID.randomUUID();
-        LocalDate today = LocalDate.now(ZoneId.of("Africa/Lagos"));
+        LocalDate today = INCEPTION;
         String reader = token(SIGNING_KEY, ISSUER, AUDIENCE, "caller", List.of("policy.read"));
         String issuer = token(SIGNING_KEY, ISSUER, AUDIENCE, "caller", List.of("policy.issue"));
 
@@ -234,6 +258,132 @@ class PolicyIssuanceIntegrationTest {
         }
     }
 
+    @Test
+    void onlyOneChangeCanReserveTheSameAuthoritativeVersion() throws Exception {
+        String caller = policyToken("competing-changes");
+        UUID item = UUID.randomUUID();
+        LocalDate april = LocalDate.of(2027, 4, 11);
+
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            JsonNode issued = sendAccepted(client, issuance(
+                    UUID.randomUUID().toString(), INCEPTION, item, "7300000", caller));
+            finalizeForTest(issued);
+            String policy = "/policies/" + issued.path("policyId").asText();
+            businessDate(april);
+
+            assertEquals(409, client.send(
+                    endorsement(policy, UUID.randomUUID().toString(), 2, april, item, caller),
+                    HttpResponse.BodyHandlers.ofString()).statusCode());
+
+            CompletableFuture<HttpResponse<String>> first = client.sendAsync(
+                    endorsement(policy, UUID.randomUUID().toString(), 1, april, item, caller),
+                    HttpResponse.BodyHandlers.ofString());
+            CompletableFuture<HttpResponse<String>> second = client.sendAsync(
+                    cancellation(policy, 1, april, caller), HttpResponse.BodyHandlers.ofString());
+
+            List<Integer> statuses = List.of(
+                    first.get(15, TimeUnit.SECONDS).statusCode(),
+                    second.get(15, TimeUnit.SECONDS).statusCode()
+            ).stream().sorted().toList();
+            assertEquals(List.of(202, 409), statuses);
+
+            JsonNode history = json.readTree(client.send(
+                    operation(policy, caller), HttpResponse.BodyHandlers.ofString()).body());
+            assertEquals(1, history.path("authoritativeVersion").asInt());
+            assertEquals(1, history.path("versions").size());
+            assertEquals(true, history.path("pending").asBoolean());
+        }
+    }
+
+    @Test
+    void pricesCancellationFromPersistedHistoryAndRejectsFurtherChanges() throws Exception {
+        String caller = policyToken("lifecycle-caller");
+        UUID item = UUID.randomUUID();
+        LocalDate april = LocalDate.of(2027, 4, 11);
+        LocalDate july = LocalDate.of(2027, 7, 20);
+        String endorsementKey = UUID.randomUUID().toString();
+
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            JsonNode issued = sendAccepted(client, issuance(
+                    UUID.randomUUID().toString(), INCEPTION, item, "7300000", caller));
+            String policy = "/policies/" + issued.path("policyId").asText();
+            businessDate(april);
+            assertEquals(409, client.send(endorsement(policy, endorsementKey, 1, april, item, caller),
+                    HttpResponse.BodyHandlers.ofString()).statusCode());
+            finalizeForTest(issued);
+
+            JsonNode endorsed = sendAccepted(client, endorsement(policy, endorsementKey, 1, april, item, caller));
+            assertEquals("132500.00", endorsed.path("adjustment").asText());
+            finalizeForTest(endorsed);
+
+            businessDate(july);
+            JsonNode replay = sendAccepted(client, endorsement(policy, endorsementKey, 1, april, item, caller));
+            assertEquals(endorsed.path("operationId"), replay.path("operationId"));
+
+            JsonNode cancelled = sendAccepted(client, cancellation(policy, 2, july, caller));
+            assertEquals("-247500.00", cancelled.path("adjustment").asText());
+            finalizeForTest(cancelled);
+
+            businessDate(july.plusDays(1));
+            assertEquals(409, client.send(endorsement(
+                    policy, UUID.randomUUID().toString(), 3, july.plusDays(1), item, caller),
+                    HttpResponse.BodyHandlers.ofString()).statusCode());
+
+            JsonNode history = json.readTree(client.send(
+                    operation(policy, caller), HttpResponse.BodyHandlers.ofString()).body());
+            assertEquals(3, history.path("authoritativeVersion").asInt());
+            assertEquals("CANCEL", history.path("versions").get(2).path("operationType").asText());
+            assertEquals("2028-01-01", history.path("versions").get(2).path("originalExpiry").asText());
+        }
+    }
+
+    private JsonNode sendAccepted(HttpClient client, HttpRequest request) throws Exception {
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        assertEquals(202, response.statusCode(), response.body());
+        return json.readTree(response.body());
+    }
+
+    private void finalizeForTest(JsonNode operation) {
+        JdbcClient migrator = JdbcClient.create(
+                new DriverManagerDataSource(migrationUrl, migrationUser, migrationPassword));
+        assertEquals(1, migrator.sql("""
+                WITH finalized AS (
+                    UPDATE policy_transactions.policy_operations SET status = 'FINALIZED'
+                    WHERE operation_id = :id AND status = 'PENDING_ACCOUNTING'
+                    RETURNING policy_id, candidate_version
+                )
+                UPDATE policy_transactions.policies p
+                SET authoritative_version = finalized.candidate_version
+                FROM finalized WHERE p.policy_id = finalized.policy_id
+                """).param("id", UUID.fromString(operation.path("operationId").asText())).update());
+    }
+
+    private void businessDate(LocalDate date) {
+        when(clock.instant()).thenReturn(date.atStartOfDay(ZoneId.of("Africa/Lagos")).toInstant());
+    }
+
+    private HttpRequest endorsement(String policy, String key, int version, LocalDate date, UUID item, String token) {
+        return post(policy + "/endorsements", key, token, """
+                {"type":"CHANGE_SUM_INSURED","expectedVersion":%d,"effectiveDate":"%s",
+                 "itemId":"%s","sumInsured":"10950000"}
+                """.formatted(version, date, item));
+    }
+
+    private HttpRequest cancellation(String policy, int version, LocalDate date, String token) {
+        return post(policy + "/cancellations", UUID.randomUUID().toString(), token,
+                """
+                {"expectedVersion":%d,"effectiveDate":"%s"}
+                """.formatted(version, date));
+    }
+
+    private HttpRequest post(String path, String key, String token, String body) {
+        return HttpRequest.newBuilder(uri(path)).timeout(Duration.ofSeconds(10))
+                .header("Content-Type", "application/json")
+                .header("Idempotency-Key", key)
+                .header("Authorization", "Bearer " + token)
+                .POST(HttpRequest.BodyPublishers.ofString(body)).build();
+    }
+
     private HttpRequest operation(String path, String token) {
         return HttpRequest.newBuilder(uri(path))
                 .timeout(Duration.ofSeconds(10))
@@ -259,7 +409,7 @@ class PolicyIssuanceIntegrationTest {
     }
 
     private static String policyToken(String subject) throws JOSEException {
-        return token(SIGNING_KEY, ISSUER, AUDIENCE, subject, List.of("policy.issue", "policy.read"));
+        return token(SIGNING_KEY, ISSUER, AUDIENCE, subject, List.of("policy.issue", "policy.read", "policy.endorse", "policy.cancel"));
     }
 
     private static String token(RSAKey key, String issuer, String audience, String subject, List<String> roles)
