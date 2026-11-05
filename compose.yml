@@ -19,8 +19,21 @@ services:
       timeout: 3s
       retries: 12
 
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.1
+    profiles: [ "auth" ]
+    command: [ "start-dev" ]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ipeca-admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: password
+    ports:
+      - "127.0.0.1:8180:8080"
+    volumes:
+      - keycloak-data:/opt/keycloak/data
+
 volumes:
   policy-db-data:
+  keycloak-data:
 
 secrets:
   policy_db_bootstrap:

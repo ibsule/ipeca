@@ -5,3 +5,10 @@ spring:
     password: ${IPECA_DB_MIGRATOR_PASSWORD}
     default-schema: policy_transactions
     create-schemas: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://127.0.0.1:8180/realms/ipeca
+          audiences:
+            - policy-transactions
