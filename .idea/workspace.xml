@@ -4,7 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="" />
+    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/domain/policy/PolicySnapshot.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/domain/policy/PolicySnapshot.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/domain/policy/SumInsuredEndorsement.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/domain/policy/SumInsuredEndorsement.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/domain/premium/PremiumTimelineCalculator.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/domain/premium/PremiumTimelineCalculator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/test/java/org/ibs/policytransactions/domain/premium/PremiumTimelineCalculatorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/test/java/org/ibs/policytransactions/domain/premium/PremiumTimelineCalculatorTest.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -30,6 +35,18 @@
       </state>
     </system>
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Record" />
+        <option value="Class" />
+        <option value="JUnit5 Test Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -43,23 +60,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.5778849310547427" />
-      <entry key="MS500" value="2.558960023337527" />
-      <entry key="S2" value="3.149112479438399" />
-      <entry key="S5" value="4.597037313854637" />
-      <entry key="S10" value="6.285585599819555" />
-      <entry key="S30" value="8.62564468377126" />
-      <entry key="S60" value="11.03807241235703" />
-      <entry key="M2" value="15.219780439046131" />
-      <entry key="M5" value="20.767818222345785" />
-      <entry key="M10" value="23.551326769669473" />
-      <entry key="M15" value="24.61962807386189" />
-      <entry key="M30" value="25.767175406215994" />
-      <entry key="H1" value="26.37253352187136" />
-      <entry key="H2" value="26.683452299671593" />
-      <entry key="H4" value="26.84101606721292" />
-      <entry key="D1" value="26.97340350151178" />
-      <entry key="W1" value="26.996198064153234" />
+      <entry key="MS100" value="1.2285856334596614" />
+      <entry key="MS500" value="2.794139518388775" />
+      <entry key="S2" value="8.253818168843022" />
+      <entry key="S5" value="17.646185388177155" />
+      <entry key="S10" value="29.008065086738302" />
+      <entry key="S30" value="56.475383011387564" />
+      <entry key="S60" value="76.27499005026833" />
+      <entry key="M2" value="92.1268468976534" />
+      <entry key="M5" value="104.78241538073404" />
+      <entry key="M10" value="109.68936993777938" />
+      <entry key="M15" value="111.41274568200876" />
+      <entry key="M30" value="113.18290932351093" />
+      <entry key="H1" value="114.18722733789252" />
+      <entry key="H2" value="116.29770613963507" />
+      <entry key="H4" value="133.2434016598308" />
+      <entry key="D1" value="475.44969071393257" />
+      <entry key="W1" value="741.9803100692747" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -67,37 +84,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
+      <entry key="S30" value="1.0880916112939191E-280" />
+      <entry key="S60" value="1.0435536161635331E-140" />
+      <entry key="M2" value="1.0509054180572826E-70" />
+      <entry key="M5" value="1.3791445670458969E-28" />
+      <entry key="M10" value="1.865235748609129E-14" />
+      <entry key="M15" value="9.947408804890137E-10" />
+      <entry key="M30" value="5.411001633765799E-5" />
+      <entry key="H1" value="0.012729584129728855" />
+      <entry key="H2" value="0.2328065363941328" />
+      <entry key="H4" value="2.5782380920547703" />
+      <entry key="D1" value="49.632280175383244" />
+      <entry key="W1" value="85.76275803939902" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.519096284078431" />
-      <entry key="MS500" value="2.5353539292991245" />
-      <entry key="S2" value="3.1403547727757277" />
-      <entry key="S5" value="4.582743927876527" />
-      <entry key="S10" value="6.269662230699872" />
-      <entry key="S30" value="8.61579633903014" />
-      <entry key="S60" value="11.030876403261635" />
-      <entry key="M2" value="15.214261893074152" />
-      <entry key="M5" value="20.764598819958074" />
-      <entry key="M10" value="23.549463788275606" />
-      <entry key="M15" value="24.618321323143498" />
-      <entry key="M30" value="25.76648725801457" />
-      <entry key="H1" value="26.3721802780648" />
-      <entry key="H2" value="26.683273323191813" />
-      <entry key="H4" value="26.84092598239277" />
-      <entry key="D1" value="26.973388403835223" />
-      <entry key="W1" value="26.996195905287475" />
+      <entry key="MS100" value="1.1937004596269325" />
+      <entry key="MS500" value="2.777266707113746" />
+      <entry key="S2" value="8.240824606710582" />
+      <entry key="S5" value="17.634024004760438" />
+      <entry key="S10" value="28.997450386263306" />
+      <entry key="S30" value="56.46638450809299" />
+      <entry key="S60" value="76.26785161225983" />
+      <entry key="M2" value="92.12211414285947" />
+      <entry key="M5" value="104.78013344238038" />
+      <entry key="M10" value="109.68815204189508" />
+      <entry key="M15" value="111.41191562390698" />
+      <entry key="M30" value="113.18253902591574" />
+      <entry key="H1" value="114.19973770360339" />
+      <entry key="H2" value="116.53035820021313" />
+      <entry key="H4" value="135.8212264824163" />
+      <entry key="D1" value="525.0806017620341" />
+      <entry key="W1" value="827.7427259254598" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -105,6 +122,9 @@
   &quot;fromUser&quot;: false
 }</component>
   <component name="ProjectId" id="3LbIDFkeo5G9MHuDEPnokOwnbMn" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -125,6 +145,9 @@
     "Spring Boot.PolicyTransactionsApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
@@ -138,6 +161,16 @@
     "to.speed.mode.migration.done": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CreateTestDialog.Recents.Supers">
+      <recent name="" />
+    </key>
+    <key name="CreateTestDialog.RecentsKey">
+      <recent name="org.ibs.policytransactions.domain.premium" />
+      <recent name="org.ibs.policytransactions.domain.policy" />
+      <recent name="org.ibs.policytransactions.domain.money" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="PolicyTransactionsApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
       <module name="policy-transactions" />

@@ -3,6 +3,7 @@ package org.ibs.policytransactions.domain.policy;
 import org.ibs.policytransactions.domain.money.Money;
 import org.ibs.policytransactions.domain.premium.MotorRatingRule;
 
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
@@ -70,5 +71,20 @@ public record PolicySnapshot(
 
     public Money fullTermPremium() {
         return ratingRule.calculateFullTermPremium(vehicles);
+    }
+
+    void validateMidtermDate(LocalDate effectiveDate) {
+        Objects.requireNonNull(effectiveDate, "effectiveDate");
+        if (!effectiveDate.isAfter(period.startInclusive()) || !period.contains(effectiveDate)) {
+            throw new IllegalArgumentException(
+                    "effectiveDate must be after policy start and before policy expiry"
+            );
+        }
+    }
+
+    PolicySnapshot nextVersion(List<InsuredVehicle> updatedVehicles) {
+        return new PolicySnapshot(
+                policyId, Math.incrementExact(version), period, updatedVehicles, ratingRule
+        );
     }
 }

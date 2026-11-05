@@ -25,7 +25,7 @@ public record SumInsuredEndorsement(
         LocalDate effectiveDate,
         UUID itemId,
         Money newSumInsured
-) {
+) implements PolicyEndorsement {
 
     public SumInsuredEndorsement {
         Objects.requireNonNull(
@@ -43,13 +43,7 @@ public record SumInsuredEndorsement(
                 "newSumInsured must not be null"
         );
 
-        if (!effectiveDate.isAfter(before.period().startInclusive())
-                || !before.period().contains(effectiveDate)) {
-            throw new IllegalArgumentException(
-                    "effectiveDate must be after policy start "
-                            + "and before policy expiry"
-            );
-        }
+        before.validateMidtermDate(effectiveDate);
 
         if (newSumInsured.amount().signum() <= 0) {
             throw new IllegalArgumentException(
@@ -71,6 +65,7 @@ public record SumInsuredEndorsement(
         }
     }
 
+    @Override
     public PolicySnapshot proposedSnapshot() {
         List<InsuredVehicle> updatedVehicles = before.vehicles().stream()
                 .map(vehicle -> vehicle.itemId().equals(itemId)
@@ -78,12 +73,6 @@ public record SumInsuredEndorsement(
                         : vehicle)
                 .toList();
 
-        return new PolicySnapshot(
-                before.policyId(),
-                Math.incrementExact(before.version()),
-                before.period(),
-                updatedVehicles,
-                before.ratingRule()
-        );
+        return before.nextVersion(updatedVehicles);
     }
 }
