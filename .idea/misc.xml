@@ -5,6 +5,7 @@
     <option name="originalFiles">
       <list>
         <option value="$PROJECT_DIR$/policy-transactions/pom.xml" />
+        <option value="$PROJECT_DIR$/policy-accounting/pom.xml" />
       </list>
     </option>
   </component>
