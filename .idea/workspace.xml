@@ -4,16 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="chore(policy-accounting): add authenticated accounting statements and corrections">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/policy-accounting/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/policy-accounting/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/policy-accounting/src/main/resources/application-local.yml" beforeDir="false" afterPath="$PROJECT_DIR$/policy-accounting/src/main/resources/application-local.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/policy-transactions/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/persistence/PolicyOperationStore.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/persistence/PolicyOperationStore.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/resources/application-local.yml" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/resources/application-local.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/policy-transactions/src/test/java/org/ibs/policytransactions/PolicyIssuanceIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/test/java/org/ibs/policytransactions/PolicyIssuanceIntegrationTest.java" afterDir="false" />
-    </list>
+    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="chore(policy-accounting)connect policy changes to cccounting through durable rabbitmq messages" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -64,61 +55,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="2.829864863880562E-124" />
-      <entry key="S2" value="2.554103596860118E-31" />
-      <entry key="S5" value="1.2675769636217058E-12" />
-      <entry key="S10" value="2.232491769999513E-6" />
-      <entry key="S30" value="0.03287004143152306" />
-      <entry key="S60" value="0.3625235474889078" />
-      <entry key="M2" value="1.2144520874827676" />
-      <entry key="M5" value="3.1943913381551345" />
-      <entry key="M10" value="6.222322152095105" />
-      <entry key="M15" value="8.50210922509356" />
-      <entry key="M30" value="12.300932153859899" />
-      <entry key="H1" value="15.154897715326019" />
-      <entry key="H2" value="16.93997599205514" />
-      <entry key="H4" value="19.31693301444332" />
-      <entry key="D1" value="222.7903039511224" />
-      <entry key="W1" value="811.6605268022939" />
+      <entry key="MS100" value="1.7463878477573764E-6" />
+      <entry key="MS500" value="0.12277706973902021" />
+      <entry key="S2" value="1.0311243352177735" />
+      <entry key="S5" value="2.0212438444934144" />
+      <entry key="S10" value="2.973937497995506" />
+      <entry key="S30" value="4.15191683330962" />
+      <entry key="S60" value="4.693767074207735" />
+      <entry key="M2" value="5.331963719888359" />
+      <entry key="M5" value="6.547249552304573" />
+      <entry key="M10" value="7.837188991340063" />
+      <entry key="M15" value="8.581270968356955" />
+      <entry key="M30" value="9.597142295639928" />
+      <entry key="H1" value="10.241268005950527" />
+      <entry key="H2" value="10.62168439155543" />
+      <entry key="H4" value="11.404752051035453" />
+      <entry key="D1" value="136.0951779213296" />
+      <entry key="W1" value="758.4472878807501" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0" />
-      <entry key="M2" value="1.0" />
-      <entry key="M5" value="1.0" />
-      <entry key="M10" value="1.0" />
-      <entry key="M15" value="1.0" />
-      <entry key="M30" value="1.0" />
-      <entry key="H1" value="1.0000000122705386" />
-      <entry key="H2" value="1.0002095691018078" />
-      <entry key="H4" value="1.0288328837877296" />
-      <entry key="D1" value="14.497537731158566" />
-      <entry key="W1" value="74.36210194652112" />
+      <entry key="MS500" value="1.0000148415366732" />
+      <entry key="S2" value="1.0620682809648148" />
+      <entry key="S5" value="1.328963631257309" />
+      <entry key="S10" value="1.5735537506969781" />
+      <entry key="S30" value="1.837056089619188" />
+      <entry key="S60" value="1.9902660233983709" />
+      <entry key="M2" value="2.2353630241872553" />
+      <entry key="M5" value="2.5831669088678204" />
+      <entry key="M10" value="2.766359061906744" />
+      <entry key="M15" value="2.8379896231948987" />
+      <entry key="M30" value="2.915691298063435" />
+      <entry key="H1" value="2.9569854435585547" />
+      <entry key="H2" value="2.9792578411978736" />
+      <entry key="H4" value="3.021374675732818" />
+      <entry key="D1" value="11.14066133762793" />
+      <entry key="W1" value="71.4792492616412" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.0010110009021888449" />
-      <entry key="MS500" value="0.25173888751417967" />
-      <entry key="S2" value="0.708333166140589" />
-      <entry key="S5" value="0.8711541921435219" />
-      <entry key="S10" value="0.9333586429851969" />
-      <entry key="S30" value="1.010134717673184" />
-      <entry key="S60" value="1.351049592518833" />
-      <entry key="M2" value="2.2086454693319792" />
-      <entry key="M5" value="4.192008745092575" />
-      <entry key="M10" value="7.221083531120726" />
-      <entry key="M15" value="9.50126049638925" />
-      <entry key="M30" value="13.300489543057738" />
-      <entry key="H1" value="16.154669897780835" />
-      <entry key="H2" value="17.940069587880263" />
-      <entry key="H4" value="20.34570071200535" />
-      <entry key="D1" value="237.28743372223926" />
-      <entry key="W1" value="886.0223269785862" />
+      <entry key="MS100" value="8.518409784608295E-4" />
+      <entry key="MS500" value="0.3651807390675373" />
+      <entry key="S2" value="1.7460776669674836" />
+      <entry key="S5" value="3.07115847355214" />
+      <entry key="S10" value="4.33256964561411" />
+      <entry key="S30" value="5.887639747261604" />
+      <entry key="S60" value="6.626942961588582" />
+      <entry key="M2" value="7.535288642186678" />
+      <entry key="M5" value="9.115879106891798" />
+      <entry key="M10" value="10.595839210561218" />
+      <entry key="M15" value="11.4140064354675" />
+      <entry key="M30" value="12.510143853738246" />
+      <entry key="H1" value="13.196891826791473" />
+      <entry key="H2" value="13.60025697181449" />
+      <entry key="H4" value="14.42578100423781" />
+      <entry key="D1" value="147.2355526954212" />
+      <entry key="W1" value="829.9262510357049" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -235,6 +226,7 @@
     <MESSAGE value="chore: protect policy issuance and scope retries to the authenticated caller" />
     <MESSAGE value="chore(policy-transactions): persist policy endorsements and cancellations with version checks" />
     <MESSAGE value="chore(policy-accounting): add authenticated accounting statements and corrections" />
-    <option name="LAST_COMMIT_MESSAGE" value="chore(policy-accounting): add authenticated accounting statements and corrections" />
+    <MESSAGE value="chore(policy-accounting)connect policy changes to cccounting through durable rabbitmq messages" />
+    <option name="LAST_COMMIT_MESSAGE" value="chore(policy-accounting)connect policy changes to cccounting through durable rabbitmq messages" />
   </component>
 </project>

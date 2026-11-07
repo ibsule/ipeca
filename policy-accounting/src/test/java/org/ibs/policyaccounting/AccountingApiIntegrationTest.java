@@ -11,6 +11,7 @@ import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.SignedJWT;
 import com.sun.net.httpserver.HttpServer;
 import org.ibs.policyaccounting.application.PolicyAccounting;
+import org.ibs.policyaccounting.observability.DeliveryMetrics;
 import org.ibs.policyaccounting.domain.PostingRequest;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
@@ -58,6 +59,9 @@ class AccountingApiIntegrationTest {
 
     @Autowired
     private JsonMapper json;
+
+    @Autowired
+    private DeliveryMetrics deliveryMetrics;
 
     @DynamicPropertySource
     static void issuerProperties(DynamicPropertyRegistry registry) {
@@ -135,6 +139,26 @@ class AccountingApiIntegrationTest {
             HttpResponse<String> zero = send(client, journal, reader, null);
             assertEquals(200, zero.statusCode());
             assertEquals(0, json.readTree(zero.body()).path("lines").size());
+        }
+    }
+
+    @Test
+    void probesArePublicAndDeliveryMetricsRequireReadPermission() throws Exception {
+        deliveryMetrics.refresh();
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            for (String path : List.of("/actuator/health/liveness", "/actuator/health/readiness")) {
+                HttpResponse<String> response = send(client, path, null, null);
+                assertEquals(200, response.statusCode(), response.body());
+                assertEquals(json.readTree("{\"status\":\"UP\"}"), json.readTree(response.body()));
+            }
+
+            String metric = "/actuator/metrics/ipeca.outbox.pending";
+            assertEquals(401, send(client, metric, null, null).statusCode());
+            assertEquals(403, send(client, metric, token(AUDIENCE, "accounting.correct"), null).statusCode());
+            HttpResponse<String> response = send(client, metric, token(AUDIENCE, "accounting.read"), null);
+            assertEquals(200, response.statusCode(), response.body());
+            assertEquals(0.0, json.readTree(response.body())
+                    .path("measurements").get(0).path("value").asDouble());
         }
     }
 

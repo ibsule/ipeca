@@ -44,6 +44,10 @@ class PolicyApiSecurity {
                 .sessionManagement(sessions -> sessions.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(requests -> requests
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        .requestMatchers(HttpMethod.GET,
+                                "/actuator/health/liveness", "/actuator/health/readiness").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/actuator/metrics", "/actuator/metrics/**")
+                            .hasAuthority(READ)
                         .requestMatchers(HttpMethod.POST, "/policies").hasAuthority(ISSUE)
                         .requestMatchers(HttpMethod.POST, "/policies/*/endorsements").hasAuthority(ENDORSE)
                         .requestMatchers(HttpMethod.POST, "/policies/*/cancellations").hasAuthority(CANCEL)

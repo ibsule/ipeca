@@ -22,3 +22,17 @@ spring:
           issuer-uri: http://127.0.0.1:8180/realms/ipeca
           audiences:
             - policy-transactions
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db

@@ -10,6 +10,7 @@ import com.nimbusds.jose.jwk.gen.RSAKeyGenerator;
 import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.SignedJWT;
 import com.sun.net.httpserver.HttpServer;
+import org.ibs.policytransactions.observability.DeliveryMetrics;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -84,6 +85,9 @@ class PolicyIssuanceIntegrationTest {
 
     @Autowired
     private JdbcClient jdbc;
+
+    @Autowired
+    private DeliveryMetrics deliveryMetrics;
 
     @MockitoBean
     private Clock clock;
@@ -340,6 +344,40 @@ class PolicyIssuanceIntegrationTest {
         }
     }
 
+    @Test
+    void probesArePublicAndBacklogMetricsRequireReadPermission() throws Exception {
+        String caller = policyToken("metrics-caller");
+
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            JsonNode receipt = sendAccepted(client, issuance(
+                    UUID.randomUUID().toString(), INCEPTION, UUID.randomUUID(), "7300000", caller));
+            assertAccountingRequest(receipt);
+            deliveryMetrics.refresh();
+
+            for (String path : List.of("/actuator/health/liveness", "/actuator/health/readiness")) {
+                HttpResponse<String> response = client.send(operation(path, null),
+                        HttpResponse.BodyHandlers.ofString());
+                assertEquals(200, response.statusCode(), response.body());
+                assertEquals(json.readTree("{\"status\":\"UP\"}"), json.readTree(response.body()));
+            }
+
+            String metric = "/actuator/metrics/ipeca.outbox.pending";
+            assertEquals(401, client.send(operation(metric, null),
+                    HttpResponse.BodyHandlers.ofString()).statusCode());
+            String writer = token(SIGNING_KEY, ISSUER, AUDIENCE, "writer", List.of("policy.issue"));
+            assertEquals(403, client.send(operation(metric, writer),
+                    HttpResponse.BodyHandlers.ofString()).statusCode());
+            HttpResponse<String> response = client.send(operation(metric, caller),
+                    HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, response.statusCode(), response.body());
+            double expected = jdbc.sql("""
+                    SELECT count(*) FROM policy_transactions.accounting_outbox WHERE published_at IS NULL
+                    """).query(Double.class).single();
+            assertEquals(expected, json.readTree(response.body())
+                    .path("measurements").get(0).path("value").asDouble());
+        }
+    }
+
     private void assertAccountingRequest(JsonNode receipt) {
         UUID operationId = UUID.fromString(receipt.path("operationId").asText());
         JsonNode event = json.readTree(jdbc.sql("""
@@ -407,10 +445,12 @@ class PolicyIssuanceIntegrationTest {
     }
 
     private HttpRequest operation(String path, String token) {
-        return HttpRequest.newBuilder(uri(path))
-                .timeout(Duration.ofSeconds(10))
-                .header("Authorization", "Bearer " + token)
-                .GET().build();
+        HttpRequest.Builder request = HttpRequest.newBuilder(uri(path))
+                .timeout(Duration.ofSeconds(10));
+        if (token != null) {
+            request.header("Authorization", "Bearer " + token);
+        }
+        return request.GET().build();
     }
 
     private HttpRequest issuance(String key, LocalDate date, UUID itemId, String amount, String token) {

@@ -1,6 +1,8 @@
 package org.ibs.policytransactions.messaging;
 
 import org.ibs.policytransactions.persistence.PolicyOperationStore;
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.amqp.AmqpRejectAndDontRequeueException;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
@@ -25,11 +27,13 @@ import java.util.UUID;
 @ConditionalOnProperty(name = "ipeca.messaging.enabled", havingValue = "true")
 public class PostingResultConsumer {
 
+    private final Counter duplicates;
     private final JdbcClient jdbc;
     private final JsonMapper json;
     private final PolicyOperationStore policies;
 
-    public PostingResultConsumer(JdbcClient jdbc, JsonMapper json, PolicyOperationStore policies) {
+    public PostingResultConsumer(JdbcClient jdbc, JsonMapper json, PolicyOperationStore policies, MeterRegistry meters) {
+        this.duplicates = meters.counter("ipeca.messaging.duplicates", "direction", "result");
         this.jdbc = jdbc;
         this.json = json;
         this.policies = policies;
@@ -59,6 +63,7 @@ public class PostingResultConsumer {
             if (existing.size() != 1 || !result.equals(existing.getFirst())) {
                 throw new AmqpRejectAndDontRequeueException("Accounting result reuses an event or operation ID");
             }
+            duplicates.increment();
             return;
         }
 

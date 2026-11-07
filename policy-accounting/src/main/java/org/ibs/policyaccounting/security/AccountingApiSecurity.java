@@ -42,6 +42,10 @@ class AccountingApiSecurity {
                 .sessionManagement(sessions -> sessions.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(requests -> requests
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        .requestMatchers(HttpMethod.GET,
+                                "/actuator/health/liveness", "/actuator/health/readiness").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/actuator/metrics", "/actuator/metrics/**")
+                            .hasAuthority(READ)
                         .requestMatchers(HttpMethod.GET, "/policies/*/statement", "/journals/*").hasAuthority(READ)
                         .requestMatchers(HttpMethod.POST, "/policies/*/corrections").hasAuthority(CORRECT)
                         .anyRequest().denyAll())
