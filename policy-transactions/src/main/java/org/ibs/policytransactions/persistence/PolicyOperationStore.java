@@ -6,6 +6,7 @@ import org.ibs.policytransactions.domain.money.Money;
 import org.ibs.policytransactions.domain.policy.PolicySnapshot;
 import org.ibs.policytransactions.domain.policy.PolicyEndorsement;
 import org.ibs.policytransactions.domain.premium.PremiumCalculation;
+import org.ibs.policytransactions.messaging.AccountingPostingRequested;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 import tools.jackson.databind.json.JsonMapper;
@@ -19,7 +20,8 @@ import java.util.UUID;
 
 /**
  * Stores policy candidates, history, and operation receipts in PostgreSQL. The application
- * service supplies the transaction that joins the key claim and candidate writes.
+ * service supplies the transaction that joins the key claim, candidate writes,
+ * and Accounting outbox entry.
  */
 @Repository
 public class PolicyOperationStore {
@@ -104,6 +106,20 @@ public class PolicyOperationStore {
                 .param("evidence", json.writeValueAsString(evidence))
                 .param("issuer", actor.issuer())
                 .param("subject", actor.subject())
+                .update();
+        enqueueAccountingRequest(operation);
+    }
+
+    private void enqueueAccountingRequest(PolicyOperation operation) {
+        AccountingPostingRequested event = AccountingPostingRequested.from(operation);
+        jdbc.sql("""
+                INSERT INTO policy_transactions.accounting_outbox (event_id, operation_id, payload, created_at)
+                VALUES (:eventId, :operationId, CAST(:payload AS jsonb), :createdAt)
+                """)
+                .param("eventId", event.eventId())
+                .param("operationId", operation.operationId())
+                .param("payload", json.writeValueAsString(event))
+                .param("createdAt", operation.acceptedAt().atOffset(ZoneOffset.UTC))
                 .update();
     }
 

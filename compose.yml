@@ -31,9 +31,23 @@ services:
     volumes:
       - keycloak-data:/opt/keycloak/data
 
+  rabbitmq:
+    image: rabbitmq:4.3.7-management
+    hostname: ipeca-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ipeca
+      RABBITMQ_DEFAULT_PASS: ipeca-local-rabbit
+      RABBITMQ_DEFAULT_VHOST: ipeca
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+
 volumes:
   policy-db-data:
   keycloak-data:
+  rabbitmq-data:
 
 secrets:
   policy_db_bootstrap:

@@ -4,7 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="chore(policy-transactions): persist policy endorsements and cancellations with version checks" />
+    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="chore(policy-accounting): add authenticated accounting statements and corrections">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-accounting/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/policy-accounting/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-accounting/src/main/resources/application-local.yml" beforeDir="false" afterPath="$PROJECT_DIR$/policy-accounting/src/main/resources/application-local.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/persistence/PolicyOperationStore.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/persistence/PolicyOperationStore.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/resources/application-local.yml" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/resources/application-local.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/test/java/org/ibs/policytransactions/PolicyIssuanceIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/test/java/org/ibs/policytransactions/PolicyIssuanceIntegrationTest.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -55,61 +64,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.9533748092252547" />
-      <entry key="MS500" value="2.7138878112446445" />
-      <entry key="S2" value="2.9237110447071535" />
-      <entry key="S5" value="2.9690813814730275" />
-      <entry key="S10" value="2.9844726574452607" />
-      <entry key="S30" value="2.9948090200187836" />
-      <entry key="S60" value="2.997402605056113" />
-      <entry key="M2" value="2.9987008259092036" />
-      <entry key="M5" value="2.999480215926412" />
-      <entry key="M10" value="2.9997400888862638" />
-      <entry key="M15" value="2.9998267216845544" />
-      <entry key="M30" value="2.999913358722396" />
-      <entry key="H1" value="2.9999574920795506" />
-      <entry key="H2" value="3.0119349131241484" />
-      <entry key="H4" value="4.574813942281351" />
-      <entry key="D1" value="211.2210479130312" />
-      <entry key="W1" value="798.0234478638696" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="2.829864863880562E-124" />
+      <entry key="S2" value="2.554103596860118E-31" />
+      <entry key="S5" value="1.2675769636217058E-12" />
+      <entry key="S10" value="2.232491769999513E-6" />
+      <entry key="S30" value="0.03287004143152306" />
+      <entry key="S60" value="0.3625235474889078" />
+      <entry key="M2" value="1.2144520874827676" />
+      <entry key="M5" value="3.1943913381551345" />
+      <entry key="M10" value="6.222322152095105" />
+      <entry key="M15" value="8.50210922509356" />
+      <entry key="M30" value="12.300932153859899" />
+      <entry key="H1" value="15.154897715326019" />
+      <entry key="H2" value="16.93997599205514" />
+      <entry key="H4" value="19.31693301444332" />
+      <entry key="D1" value="222.7903039511224" />
+      <entry key="W1" value="811.6605268022939" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="6.060641057809562E-246" />
-      <entry key="M5" value="1.5816957288532058E-98" />
-      <entry key="M10" value="2.178190887494807E-49" />
-      <entry key="M15" value="5.2214373832718534E-33" />
-      <entry key="M30" value="1.2570266567904354E-16" />
-      <entry key="H1" value="2.0118321825861754E-8" />
-      <entry key="H2" value="2.683436447295139E-4" />
-      <entry key="H4" value="0.032626471839791074" />
-      <entry key="D1" value="13.778487778858876" />
-      <entry key="W1" value="73.57832715876194" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0" />
+      <entry key="M30" value="1.0" />
+      <entry key="H1" value="1.0000000122705386" />
+      <entry key="H2" value="1.0002095691018078" />
+      <entry key="H4" value="1.0288328837877296" />
+      <entry key="D1" value="14.497537731158566" />
+      <entry key="W1" value="74.36210194652112" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.8868356922373133" />
-      <entry key="MS500" value="2.6951416188050996" />
-      <entry key="S2" value="2.918649026709704" />
-      <entry key="S5" value="2.967024084171888" />
-      <entry key="S10" value="2.9834384972579326" />
-      <entry key="S30" value="2.994463066097494" />
-      <entry key="S60" value="2.9972294732926774" />
-      <entry key="M2" value="2.9986142212838787" />
-      <entry key="M5" value="2.9994455647723184" />
-      <entry key="M10" value="2.9997227617580977" />
-      <entry key="M15" value="2.9998151699210505" />
-      <entry key="M30" value="2.999907582668272" />
-      <entry key="H1" value="2.9999546241121533" />
-      <entry key="H2" value="3.012201697224273" />
-      <entry key="H4" value="4.607432107362904" />
-      <entry key="D1" value="224.99912915154778" />
-      <entry key="W1" value="871.6014737558244" />
+      <entry key="MS100" value="0.0010110009021888449" />
+      <entry key="MS500" value="0.25173888751417967" />
+      <entry key="S2" value="0.708333166140589" />
+      <entry key="S5" value="0.8711541921435219" />
+      <entry key="S10" value="0.9333586429851969" />
+      <entry key="S30" value="1.010134717673184" />
+      <entry key="S60" value="1.351049592518833" />
+      <entry key="M2" value="2.2086454693319792" />
+      <entry key="M5" value="4.192008745092575" />
+      <entry key="M10" value="7.221083531120726" />
+      <entry key="M15" value="9.50126049638925" />
+      <entry key="M30" value="13.300489543057738" />
+      <entry key="H1" value="16.154669897780835" />
+      <entry key="H2" value="17.940069587880263" />
+      <entry key="H4" value="20.34570071200535" />
+      <entry key="D1" value="237.28743372223926" />
+      <entry key="W1" value="886.0223269785862" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -124,40 +133,40 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Gradle.Build policy-transactions.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RequestMappingsPanelOrder0": "0",
-    "RequestMappingsPanelOrder1": "1",
-    "RequestMappingsPanelWidth0": "75",
-    "RequestMappingsPanelWidth1": "75",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.IpecaApplication.executor": "Run",
-    "Spring Boot.PolicyTransactionsApplication (1).executor": "Run",
-    "Spring Boot.PolicyTransactionsApplication.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Gradle.Build policy-transactions.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.IpecaApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.PolicyTransactionsApplication (1).executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.PolicyTransactionsApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
@@ -225,6 +234,7 @@
     <MESSAGE value="chore: configure policy transactions to validate keycloak tokens" />
     <MESSAGE value="chore: protect policy issuance and scope retries to the authenticated caller" />
     <MESSAGE value="chore(policy-transactions): persist policy endorsements and cancellations with version checks" />
-    <option name="LAST_COMMIT_MESSAGE" value="chore(policy-transactions): persist policy endorsements and cancellations with version checks" />
+    <MESSAGE value="chore(policy-accounting): add authenticated accounting statements and corrections" />
+    <option name="LAST_COMMIT_MESSAGE" value="chore(policy-accounting): add authenticated accounting statements and corrections" />
   </component>
 </project>

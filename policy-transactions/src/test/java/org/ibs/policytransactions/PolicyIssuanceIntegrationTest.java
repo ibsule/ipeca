@@ -126,6 +126,7 @@ class PolicyIssuanceIntegrationTest {
             assertEquals("PENDING_ACCOUNTING", receipt.path("status").asText());
             assertEquals("365000.00", receipt.path("adjustment").asText());
             assertEquals("NGN", receipt.path("currency").asText());
+            assertAccountingRequest(receipt);
 
             String location = accepted.headers().firstValue("Location").orElseThrow();
             HttpResponse<String> status = client.send(
@@ -314,6 +315,7 @@ class PolicyIssuanceIntegrationTest {
 
             JsonNode endorsed = sendAccepted(client, endorsement(policy, endorsementKey, 1, april, item, caller));
             assertEquals("132500.00", endorsed.path("adjustment").asText());
+            assertAccountingRequest(endorsed);
             finalizeForTest(endorsed);
 
             businessDate(july);
@@ -322,6 +324,7 @@ class PolicyIssuanceIntegrationTest {
 
             JsonNode cancelled = sendAccepted(client, cancellation(policy, 2, july, caller));
             assertEquals("-247500.00", cancelled.path("adjustment").asText());
+            assertAccountingRequest(cancelled);
             finalizeForTest(cancelled);
 
             businessDate(july.plusDays(1));
@@ -335,6 +338,25 @@ class PolicyIssuanceIntegrationTest {
             assertEquals("CANCEL", history.path("versions").get(2).path("operationType").asText());
             assertEquals("2028-01-01", history.path("versions").get(2).path("originalExpiry").asText());
         }
+    }
+
+    private void assertAccountingRequest(JsonNode receipt) {
+        UUID operationId = UUID.fromString(receipt.path("operationId").asText());
+        JsonNode event = json.readTree(jdbc.sql("""
+                SELECT payload::text
+                FROM policy_transactions.accounting_outbox
+                WHERE operation_id = :id AND published_at IS NULL
+                """).param("id", operationId).query(String.class).single());
+        assertEquals("AccountingPostingRequested", event.path("type").asText());
+        assertEquals(1, event.path("schemaVersion").asInt());
+        assertEquals(receipt.path("operationId"), event.path("operationId"));
+        assertEquals(receipt.path("operationId"), event.path("correlationId"));
+        assertEquals(receipt.path("operationId"), event.path("calculationReference"));
+        assertEquals(receipt.path("policyId"), event.path("policyId"));
+        assertEquals(receipt.path("candidateVersion").asLong(), event.path("policyVersion").asLong());
+        assertEquals(receipt.path("effectiveDate"), event.path("effectiveDate"));
+        assertEquals(receipt.path("adjustment"), event.path("adjustment"));
+        assertEquals("NGN", event.path("currency").asText());
     }
 
     private JsonNode sendAccepted(HttpClient client, HttpRequest request) throws Exception {

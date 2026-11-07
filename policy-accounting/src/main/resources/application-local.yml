@@ -15,3 +15,13 @@ spring:
     password: ipeca-local-migrator
     default-schema: policy_accounting
     create-schemas: false
+  rabbitmq:
+    host: 127.0.0.1
+    port: 5672
+    username: ipeca
+    password: ipeca-local-rabbit
+    virtual-host: ipeca
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
