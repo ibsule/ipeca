@@ -31,7 +31,7 @@ import java.util.UUID;
  * Accepts policy transactions and exposes the authenticated caller’s history
  * and operation receipts.
  */
-@Profile("local")
+@Profile({"local", "demo"})
 @RestController
 public class PolicyTransactionsController {
 

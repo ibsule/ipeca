@@ -378,6 +378,18 @@ class PolicyIssuanceIntegrationTest {
         }
     }
 
+    @Test
+    void businessDateControlIsAbsentOutsideTheDemoProfile() throws Exception {
+        HttpRequest request = HttpRequest.newBuilder(uri("/demo/business-date"))
+                .header("Authorization", "Bearer " + policyToken("local-caller"))
+                .header("Content-Type", "application/json")
+                .PUT(HttpRequest.BodyPublishers.ofString("{\"date\":\"2027-01-01\"}"))
+                .build();
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            assertEquals(404, client.send(request, HttpResponse.BodyHandlers.ofString()).statusCode());
+        }
+    }
+
     private void assertAccountingRequest(JsonNode receipt) {
         UUID operationId = UUID.fromString(receipt.path("operationId").asText());
         JsonNode event = json.readTree(jdbc.sql("""

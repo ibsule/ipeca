@@ -4,7 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="chore(policy-accounting)connect policy changes to cccounting through durable rabbitmq messages" />
+    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/application/IssuanceDefaults.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/application/IssuanceDefaults.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/application/PolicyTransactions.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/application/PolicyTransactions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/security/PolicyApiSecurity.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/security/PolicyApiSecurity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/web/PolicyTransactionsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/web/PolicyTransactionsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/test/java/org/ibs/policytransactions/PolicyIssuanceIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/test/java/org/ibs/policytransactions/PolicyIssuanceIntegrationTest.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -55,61 +62,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.7463878477573764E-6" />
-      <entry key="MS500" value="0.12277706973902021" />
-      <entry key="S2" value="1.0311243352177735" />
-      <entry key="S5" value="2.0212438444934144" />
-      <entry key="S10" value="2.973937497995506" />
-      <entry key="S30" value="4.15191683330962" />
-      <entry key="S60" value="4.693767074207735" />
-      <entry key="M2" value="5.331963719888359" />
-      <entry key="M5" value="6.547249552304573" />
-      <entry key="M10" value="7.837188991340063" />
-      <entry key="M15" value="8.581270968356955" />
-      <entry key="M30" value="9.597142295639928" />
-      <entry key="H1" value="10.241268005950527" />
-      <entry key="H2" value="10.62168439155543" />
-      <entry key="H4" value="11.404752051035453" />
-      <entry key="D1" value="136.0951779213296" />
-      <entry key="W1" value="758.4472878807501" />
+      <entry key="MS100" value="1.0003917845176873" />
+      <entry key="MS500" value="1.5566521024143622" />
+      <entry key="S2" value="5.689676645334362" />
+      <entry key="S5" value="10.933647371755185" />
+      <entry key="S10" value="14.869837404109678" />
+      <entry key="S30" value="20.297813501961773" />
+      <entry key="S60" value="22.71019966602637" />
+      <entry key="M2" value="24.221331000554468" />
+      <entry key="M5" value="25.259865243675186" />
+      <entry key="M10" value="25.87949064248534" />
+      <entry key="M15" value="26.630021465881857" />
+      <entry key="M30" value="28.95353633395719" />
+      <entry key="H1" value="31.73904511913129" />
+      <entry key="H2" value="33.963476965205814" />
+      <entry key="H4" value="35.87890602318314" />
+      <entry key="D1" value="158.90937324249884" />
+      <entry key="W1" value="781.8869462644888" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000148415366732" />
-      <entry key="S2" value="1.0620682809648148" />
-      <entry key="S5" value="1.328963631257309" />
-      <entry key="S10" value="1.5735537506969781" />
-      <entry key="S30" value="1.837056089619188" />
-      <entry key="S60" value="1.9902660233983709" />
-      <entry key="M2" value="2.2353630241872553" />
-      <entry key="M5" value="2.5831669088678204" />
-      <entry key="M10" value="2.766359061906744" />
-      <entry key="M15" value="2.8379896231948987" />
-      <entry key="M30" value="2.915691298063435" />
-      <entry key="H1" value="2.9569854435585547" />
-      <entry key="H2" value="2.9792578411978736" />
-      <entry key="H4" value="3.021374675732818" />
-      <entry key="D1" value="11.14066133762793" />
-      <entry key="W1" value="71.4792492616412" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="3.2618772996562956E-178" />
+      <entry key="S10" value="2.4652379497655713E-89" />
+      <entry key="S30" value="4.596721272294324E-30" />
+      <entry key="S60" value="3.148284752812336E-15" />
+      <entry key="M2" value="8.890567863620351E-8" />
+      <entry key="M5" value="0.0028312944915789948" />
+      <entry key="M10" value="0.09158510269981571" />
+      <entry key="M15" value="0.2926094368536501" />
+      <entry key="M30" value="0.9362251495004739" />
+      <entry key="H1" value="1.6755931177802192" />
+      <entry key="H2" value="2.2426824354189847" />
+      <entry key="H4" value="2.6214068507992674" />
+      <entry key="D1" value="10.880093142660254" />
+      <entry key="W1" value="71.2379880764992" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="8.518409784608295E-4" />
-      <entry key="MS500" value="0.3651807390675373" />
-      <entry key="S2" value="1.7460776669674836" />
-      <entry key="S5" value="3.07115847355214" />
-      <entry key="S10" value="4.33256964561411" />
-      <entry key="S30" value="5.887639747261604" />
-      <entry key="S60" value="6.626942961588582" />
-      <entry key="M2" value="7.535288642186678" />
-      <entry key="M5" value="9.115879106891798" />
-      <entry key="M10" value="10.595839210561218" />
-      <entry key="M15" value="11.4140064354675" />
-      <entry key="M30" value="12.510143853738246" />
-      <entry key="H1" value="13.196891826791473" />
-      <entry key="H2" value="13.60025697181449" />
-      <entry key="H4" value="14.42578100423781" />
-      <entry key="D1" value="147.2355526954212" />
-      <entry key="W1" value="829.9262510357049" />
+      <entry key="MS100" value="0.9464299722955385" />
+      <entry key="MS500" value="1.5397810741468319" />
+      <entry key="S2" value="5.674305089018992" />
+      <entry key="S5" value="10.921707014124506" />
+      <entry key="S10" value="14.861181891776793" />
+      <entry key="S30" value="20.292964322565226" />
+      <entry key="S60" value="22.707222114187587" />
+      <entry key="M2" value="24.219657324262727" />
+      <entry key="M5" value="25.261958953399464" />
+      <entry key="M10" value="25.970450278067688" />
+      <entry key="M15" value="26.92184018768924" />
+      <entry key="M30" value="29.888772225620613" />
+      <entry key="H1" value="33.41380359705026" />
+      <entry key="H2" value="36.20561195638871" />
+      <entry key="H4" value="38.49999709890536" />
+      <entry key="D1" value="169.78918388510746" />
+      <entry key="W1" value="853.1246488229373" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -124,40 +131,41 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Gradle.Build policy-transactions.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;Spring Boot.IpecaApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.PolicyTransactionsApplication (1).executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.PolicyTransactionsApplication.executor&quot;: &quot;Run&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.Build policy-transactions.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.IpecaApplication.executor": "Run",
+    "Spring Boot.PolicyTransactionsApplication (1).executor": "Run",
+    "Spring Boot.PolicyTransactionsApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "to.speed.mode.migration.done": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />

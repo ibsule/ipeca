@@ -25,7 +25,7 @@ import java.util.Set;
  * realm roles become permissions in this service.
  */
 @Configuration(proxyBeanMethods = false)
-@Profile("local")
+@Profile({"local", "demo"})
 class PolicyApiSecurity {
 
     private static final String ISSUE = "policy.issue";
@@ -48,6 +48,7 @@ class PolicyApiSecurity {
                                 "/actuator/health/liveness", "/actuator/health/readiness").permitAll()
                         .requestMatchers(HttpMethod.GET, "/actuator/metrics", "/actuator/metrics/**")
                             .hasAuthority(READ)
+                        .requestMatchers(HttpMethod.PUT, "/demo/business-date").hasAuthority(ISSUE)
                         .requestMatchers(HttpMethod.POST, "/policies").hasAuthority(ISSUE)
                         .requestMatchers(HttpMethod.POST, "/policies/*/endorsements").hasAuthority(ENDORSE)
                         .requestMatchers(HttpMethod.POST, "/policies/*/cancellations").hasAuthority(CANCEL)

@@ -204,11 +204,11 @@ public class PolicyTransactions {
     }
 
     private Instant businessTime(LocalDate effectiveDate) {
-        Instant acceptedAt = clock.instant().truncatedTo(ChronoUnit.MICROS);
-        if (!effectiveDate.equals(acceptedAt.atZone(BUSINESS_ZONE).toLocalDate())) {
+        LocalDate businessDate = clock.instant().atZone(BUSINESS_ZONE).toLocalDate();
+        if (!effectiveDate.equals(businessDate)) {
             throw new IllegalArgumentException("The effective date must be the current Lagos business date");
         }
-        return acceptedAt;
+        return Instant.now().truncatedTo(ChronoUnit.MICROS);
     }
 
     public Optional<PolicyOperation> findOperation(PolicyActor actor, UUID operationId) {
