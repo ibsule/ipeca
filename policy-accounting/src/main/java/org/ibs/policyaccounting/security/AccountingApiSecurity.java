@@ -48,6 +48,10 @@ class AccountingApiSecurity {
                             .hasAuthority(READ)
                         .requestMatchers(HttpMethod.GET, "/policies/*/statement", "/journals/*").hasAuthority(READ)
                         .requestMatchers(HttpMethod.POST, "/policies/*/corrections").hasAuthority(CORRECT)
+                        .requestMatchers(HttpMethod.GET,
+                                "/v3/api-docs", "/v3/api-docs/**", "/v3/api-docs.yaml",
+                                "/swagger-ui.html", "/swagger-ui/**",
+                                "/docs", "/docs/**").permitAll()
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(server -> server
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))

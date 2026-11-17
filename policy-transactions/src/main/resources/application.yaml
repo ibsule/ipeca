@@ -1,3 +1,12 @@
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+scalar:
+  enabled: false
+
 spring:
   application:
     name: policy-transactions

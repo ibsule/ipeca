@@ -1,3 +1,18 @@
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    disable-swagger-default-url: true
+    persist-authorization: false
+
+scalar:
+  enabled: true
+  path: /docs
+  url: /v3/api-docs
+  with-default-fonts: false
+  persist-auth: false
+
 server:
   address: 127.0.0.1
   port: 8081

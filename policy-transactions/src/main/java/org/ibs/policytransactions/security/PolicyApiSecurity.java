@@ -53,6 +53,10 @@ class PolicyApiSecurity {
                         .requestMatchers(HttpMethod.POST, "/policies/*/endorsements").hasAuthority(ENDORSE)
                         .requestMatchers(HttpMethod.POST, "/policies/*/cancellations").hasAuthority(CANCEL)
                         .requestMatchers(HttpMethod.GET, "/operations/*", "/policies/*").hasAuthority(READ)
+                        .requestMatchers(HttpMethod.GET,
+                                "/v3/api-docs", "/v3/api-docs/**", "/v3/api-docs.yaml",
+                                "/swagger-ui.html", "/swagger-ui/**",
+                                "/docs", "/docs/**").permitAll()
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(resourceServer -> resourceServer
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))
