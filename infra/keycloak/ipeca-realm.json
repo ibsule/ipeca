@@ -22,6 +22,9 @@
       },
       {
         "name": "accounting.correct"
+      },
+      {
+        "name": "accounting.own.read"
       }
     ]
   },
@@ -167,8 +170,30 @@
         "policy.read",
         "policy.endorse",
         "policy.cancel",
-        "accounting.read",
-        "accounting.correct"
+        "accounting.own.read"
+      ]
+    },
+    {
+      "username": "ipeca-demo-2",
+      "enabled": true,
+      "email": "demo2@ipeca.example",
+      "emailVerified": true,
+      "firstName": "Second",
+      "lastName": "Demo",
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipeca-local-demo",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "policy.issue",
+        "policy.read",
+        "policy.endorse",
+        "policy.cancel",
+        "accounting.own.read"
       ]
     }
   ]

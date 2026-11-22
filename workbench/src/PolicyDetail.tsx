@@ -1,13 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { api, ApiError, date, money } from './api';
-import type { Journal, Operation, PolicyHistory, Statement } from './api';
+import { ChangePolicy } from './ChangePolicy';
+import type { Journal, Operation, PolicyHistory, PolicyRequest, Statement } from './api';
 export function Badge({ status }: { status: Operation['status'] }) {
   const labels = { FINALIZED: 'Finalized', PENDING_ACCOUNTING: 'Awaiting accounting', REQUIRES_REVIEW: 'Needs review' };
   return <span className={'badge ' + status.toLowerCase()}>{labels[status]}</span>;
 }
 
 /** Reconciles a saved operation with policy history and the independently posted statement. */
-export function PolicyDetail({ operation, onUpdated }: { operation: Operation; onUpdated: (item: Operation) => void }) {
+export function PolicyDetail({ operation, onUpdated, businessDate, onSubmit, busy, blocked, requestError }: {
+  operation: Operation; onUpdated: (item: Operation) => void; businessDate: string;
+  onSubmit: (request: PolicyRequest) => Promise<void>; busy: boolean; blocked: boolean; requestError: string;
+}) {
+  const [change, setChange] = useState<'endorse' | 'cancel' | null>(null);
   const [history, setHistory] = useState<PolicyHistory | null>(null);
   const [statement, setStatement] = useState<Statement | null>(null);
   const [error, setError] = useState('');
@@ -17,6 +22,9 @@ export function PolicyDetail({ operation, onUpdated }: { operation: Operation; o
   const [openingJournal, setOpeningJournal] = useState(false);
   const updated = useRef(onUpdated);
   updated.current = onUpdated;
+
+  useEffect(() => setChange(null), [operation.operationId]);
+  useEffect(() => { if (blocked && !busy) setChange(null); }, [blocked, busy]);
 
   useEffect(() => {
     let cancelled = false;
@@ -31,12 +39,12 @@ export function PolicyDetail({ operation, onUpdated }: { operation: Operation; o
       else setError('Policy history could not be loaded. Refresh to try again.');
       if (ledger.status === 'fulfilled') setStatement(ledger.value);
       else if (!(ledger.reason instanceof ApiError && ledger.reason.status === 404)) {
-        setError('Accounting is unavailable. The operation and its posting can be checked again.');
+        setError('The accounting statement is unavailable. Refresh details to check again.');
       }
     }
     void load();
     return () => { cancelled = true; };
-  }, [operation.policyId, operation.status, refresh]);
+  }, [operation.policyId, operation.operationId, operation.status, refresh]);
 
   useEffect(() => {
     if (operation.status !== 'PENDING_ACCOUNTING') return;
@@ -68,9 +76,21 @@ export function PolicyDetail({ operation, onUpdated }: { operation: Operation; o
     finally { setOpeningJournal(false); }
   }
   const current = history?.versions.at(-1);
+  const cancelled = current?.operationType === 'CANCEL';
+  const validChangeDate = Boolean(current && businessDate > current.effectiveDate && businessDate < current.originalExpiry);
+  const canChange = Boolean(current && operation.status === 'FINALIZED' && !history?.pending && !cancelled && validChangeDate && !busy && !blocked);
+  const operationLabels: Record<string, string> = {
+    ISSUE: 'Policy issued', CHANGE_SUM_INSURED: 'Sum insured changed', ADD_VEHICLE: 'Vehicle added',
+    REMOVE_VEHICLE: 'Vehicle removed', CANCEL: 'Policy cancelled',
+  };
   return <section className="policy-detail" aria-label="Selected policy">
     <div className="section-heading"><div><p className="eyebrow">POLICY DETAIL</p><h2>MTR-{operation.policyId.slice(0, 8).toUpperCase()}</h2></div>
       <button className="text-button" onClick={() => setRefresh(refresh + 1)}>Refresh details</button></div>
+    <div className="policy-actions"><div>
+      {cancelled ? <p>Cancelled from <strong>{date(current!.effectiveDate)}</strong></p> :
+        <p>{validChangeDate ? 'Changes take effect on the selected demo date.' : 'Choose a demo date after the latest policy change and before expiry to make a change.'}</p>}
+    </div><button className="secondary" disabled={!canChange} onClick={() => setChange('endorse')}>Change coverage</button>
+      <button className="secondary danger-text" disabled={!canChange} onClick={() => setChange('cancel')}>Cancel policy</button></div>
     {operation.status === 'PENDING_ACCOUNTING' && <div className="notice pending" role="status"><strong>Waiting for Accounting</strong>
       <p>The saved change is awaiting its posting result. This view checks for updates automatically.</p></div>}
     {operation.status === 'REQUIRES_REVIEW' && <div className="notice error" role="alert">Accounting rejected the posting. This operation requires review before another policy change can proceed.</div>}
@@ -95,6 +115,12 @@ export function PolicyDetail({ operation, onUpdated }: { operation: Operation; o
           <td className="number">{money(entry.adjustment)}</td><td><button className="text-button" disabled={openingJournal} onClick={() => void openJournal(entry.operationId)}>View journal</button></td></tr>)}</tbody></table></div>
       {!statement && <p className="empty">{operation.status === 'FINALIZED' ? 'Refresh details to check the statement.' : 'The statement will appear once the premium is posted.'}</p>}
     </section>
+    {history && history.versions.length > 0 && <section className="card history"><div className="section-heading"><h3>Policy history</h3></div>
+      <ol className="history-list">{history.versions.map(version => <li key={version.version}>
+        <strong>{operationLabels[version.operationType] || version.operationType}</strong><span>{date(version.effectiveDate)}</span>
+        <span>Version {version.version}</span></li>)}</ol></section>}
+    {change && current && <ChangePolicy mode={change} policyId={operation.policyId} version={current}
+      businessDate={businessDate} busy={busy} error={requestError} onClose={() => setChange(null)} onSubmit={onSubmit} />}
     {journal && <JournalDialog journal={journal} onClose={() => setJournal(null)} />}
   </section>;
 }

@@ -1,6 +1,7 @@
 package org.ibs.policyaccounting.web;
 
 import org.ibs.policyaccounting.application.PolicyAccounting;
+import org.ibs.policyaccounting.security.PolicyAccess;
 import org.ibs.policyaccounting.domain.AccountStatement;
 import org.ibs.policyaccounting.domain.JournalLine;
 import org.ibs.policyaccounting.domain.PostingReceipt;
@@ -35,12 +36,16 @@ public class AccountingController {
 
     private final PolicyAccounting accounting;
 
-    public AccountingController(PolicyAccounting accounting) {
+    private final PolicyAccess access;
+
+    public AccountingController(PolicyAccounting accounting, PolicyAccess access) {
         this.accounting = accounting;
+        this.access = access;
     }
 
     @GetMapping("/policies/{policyId}/statement")
-    public ResponseEntity<StatementResponse> statement(@PathVariable UUID policyId) {
+    public ResponseEntity<StatementResponse> statement(@PathVariable UUID policyId, @AuthenticationPrincipal Jwt actor) {
+        access.requireRead(actor, policyId);
         AccountStatement statement = accounting.statement(policyId);
         if (statement.entries().isEmpty()) {
             return ResponseEntity.notFound().build();
@@ -52,11 +57,13 @@ public class AccountingController {
     }
 
     @GetMapping("/journals/{operationId}")
-    public ResponseEntity<JournalResponse> journal(@PathVariable UUID operationId) {
-        return ResponseEntity.of(accounting.receipt(operationId).map(receipt -> new JournalResponse(
-                ReceiptResponse.from(receipt),
-                accounting.journal(operationId).stream().map(LineResponse::from).toList()
-        )));
+    public ResponseEntity<JournalResponse> journal(@PathVariable UUID operationId, @AuthenticationPrincipal Jwt actor) {
+        return ResponseEntity.of(accounting.receipt(operationId).map(receipt -> {
+            access.requireRead(actor, receipt.request().policyId());
+            return new JournalResponse(
+                    ReceiptResponse.from(receipt),
+                    accounting.journal(operationId).stream().map(LineResponse::from).toList());
+        }));
     }
 
     @PostMapping("/policies/{policyId}/corrections")

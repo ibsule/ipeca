@@ -1,6 +1,8 @@
 package org.ibs.policytransactions.demo;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.ibs.policytransactions.application.BusinessCalendar;
+import org.ibs.policytransactions.application.PolicyActor;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -39,7 +41,7 @@ class DemoApiIntegrationTest {
     private JsonMapper json;
 
     @Autowired
-    private DemoClock clock;
+    private BusinessCalendar calendar;
 
     @BeforeEach
     void configureCaller() {
@@ -57,7 +59,7 @@ class DemoApiIntegrationTest {
             HttpResponse<String> date = client.send(request("PUT", "/demo/business-date",
                     "{\"date\":\"2027-01-01\"}"), HttpResponse.BodyHandlers.ofString());
             assertEquals(204, date.statusCode(), date.body());
-            assertEquals(LocalDate.of(2027, 1, 1), LocalDate.now(clock));
+            assertEquals(LocalDate.of(2027, 1, 1), calendar.today(new PolicyActor("https://demo.issuer.test", "demo-client")));
 
             Instant before = Instant.now();
             HttpResponse<String> issued = client.send(request("POST", "/policies", """
@@ -74,7 +76,24 @@ class DemoApiIntegrationTest {
 
             assertEquals(204, client.send(request("PUT", "/demo/business-date",
                     "{\"date\":\"2027-07-20\"}"), HttpResponse.BodyHandlers.ofString()).statusCode());
-            assertEquals(LocalDate.of(2027, 7, 20), LocalDate.now(clock));
+            assertEquals(LocalDate.of(2027, 7, 20), calendar.today(new PolicyActor("https://demo.issuer.test", "demo-client")));
+        }
+    }
+
+    @Test
+    void demoDatesBelongToTheIssuerAndSubject() throws Exception {
+        PolicyActor first = new PolicyActor("https://demo.issuer.test", UUID.randomUUID().toString());
+        PolicyActor second = new PolicyActor("https://demo.issuer.test", UUID.randomUUID().toString());
+        calendar.setDemoDate(first, LocalDate.parse("2027-04-11"));
+        calendar.setDemoDate(second, LocalDate.parse("2027-07-20"));
+        assertEquals(LocalDate.parse("2027-04-11"), calendar.today(first));
+        assertEquals(LocalDate.parse("2027-07-20"), calendar.today(second));
+        assertEquals(LocalDate.parse("2027-01-01"), calendar.today(
+                new PolicyActor("https://other.issuer.test", first.subject())));
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            HttpResponse<String> response = client.send(request("GET", "/demo/business-date", ""),
+                    HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, response.statusCode());
         }
     }
 

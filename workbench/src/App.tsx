@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { auth, signIn, signOut } from './auth';
 import { api, ApiError, date } from './api';
-import type { IssueRequest, Operation } from './api';
+import type { PolicyRequest, Operation } from './api';
 import { IssuePolicy } from './IssuePolicy';
 import { PolicyDetail, Badge } from './PolicyDetail';
+import { BusinessDateControl } from './BusinessDateControl';
 
 /** Provides the local workbench shell and keeps the current policy in the page URL. */
 export function App() {
@@ -29,10 +30,11 @@ export function App() {
       {authenticated ? <Workbench /> : <main className="welcome">
         <p className="eyebrow">POLICY SERVICING & ACCOUNTING</p>
         <h1>Every policy change.<br />Every financial entry.</h1>
-        <p className="welcome-copy">Issue motor coverage and follow its premium from a policy operation to a balanced accounting journal.</p>
+        <p className="welcome-copy">Issue, endorse, or cancel motor coverage and follow its premium from a policy operation to a balanced accounting journal.</p>
         <button onClick={() => void signIn()}>Sign in to the workbench</button>
         <div className="demo-login"><strong>Local demo sign-in</strong>
           <p>Username <code>ipeca-demo</code><br />Password <code>ipeca-local-demo</code></p>
+          <p>For a separate workspace, use <code>ipeca-demo-2</code> with the same password.</p>
         </div>
         <div className="welcome-ledger"><div><span>Coverage</span><strong>Motor · Annual term</strong></div>
           <div><span>Rating</span><strong>5% illustrative rate</strong></div>
@@ -52,7 +54,7 @@ function Workbench() {
   const [issuing, setIssuing] = useState(false);
   const [dialog, setDialog] = useState(false);
   const storageKey = 'ipeca:issue:' + auth.tokenParsed?.iss + ':' + auth.subject;
-  const [attempt, setAttempt] = useState<IssueRequest | null>(() => {
+  const [attempt, setAttempt] = useState<PolicyRequest | null>(() => {
     try { return JSON.parse(sessionStorage.getItem(storageKey) || 'null'); } catch { return null; }
   });
 
@@ -78,13 +80,13 @@ function Workbench() {
 
   useEffect(() => { void load(); }, [load]);
 
-  async function submit(request: IssueRequest) {
+  async function submit(request: PolicyRequest) {
     setIssuing(true);
     setError('');
     setAttempt(request);
     sessionStorage.setItem(storageKey, JSON.stringify(request));
     try {
-      const operation = await api<Operation>('policy/policies', {
+      const operation = await api<Operation>(request.path || 'policy/policies', {
         method: 'POST', headers: { 'Idempotency-Key': request.key }, body: JSON.stringify(request.body),
       });
       sessionStorage.removeItem(storageKey);
@@ -112,12 +114,13 @@ function Workbench() {
     <div className="page-heading"><div><p className="eyebrow">MOTOR PORTFOLIO</p><h1>Policies</h1>
       <p className="subtle">Coverage history and its financial consequences, in one place.</p></div>
       <button onClick={() => setDialog(true)} disabled={!businessDate || Boolean(attempt) || issuing}>Issue policy</button></div>
-    <div className="context-bar"><span>Business date <strong>{businessDate ? date(businessDate) : 'Loading…'}</strong></span>
+    <div className="context-bar"><BusinessDateControl value={businessDate} disabled={issuing || Boolean(attempt)}
+      onChanged={value => setBusinessDate(value)} />
       <span>Product <strong>Annual motor</strong></span><span>Currency <strong>NGN</strong></span>
-      <button className="text-button" onClick={() => void load()} disabled={loading}>Refresh</button></div>
+      <button className="text-button" onClick={() => void load()} disabled={loading || issuing}>Refresh</button></div>
     {error && <div className="notice error" role="alert">{error}</div>}
     {attempt && <div className="notice pending" role="status"><div><strong>Submission awaiting confirmation</strong>
-      <p>Check the original request before starting another policy. Retrying uses the same request key.</p></div>
+      <p>Check the original request before submitting another change. Retrying uses the same request key.</p></div>
       <button disabled={issuing} onClick={() => void submit(attempt)}>{issuing ? 'Checking…' : 'Retry original request'}</button></div>}
     <section className="card portfolio"><div className="section-heading"><h2>Your policies</h2><span className="subtle">25 per page</span></div>
       <div className="table-scroll"><table><thead><tr><th>Policy reference</th><th>Latest effective date</th><th>Version</th><th>Operation status</th><th><span className="sr-only">Actions</span></th></tr></thead>
@@ -132,7 +135,8 @@ function Workbench() {
       <div className="pagination"><button className="secondary" disabled={page === 0 || loading} onClick={() => { setSelected(null); setPage(page - 1); }}>Previous</button>
         <span>Page {page + 1}</span><button className="secondary" disabled={operations.length < 25 || loading} onClick={() => { setSelected(null); setPage(page + 1); }}>Next</button></div>
     </section>
-    {operation && <PolicyDetail operation={operation} onUpdated={update} />}
+    {operation && <PolicyDetail operation={operation} onUpdated={update} businessDate={businessDate}
+      onSubmit={submit} busy={issuing} blocked={Boolean(attempt)} requestError={error} />}
     {selected && !operation && !loading && <div className="notice">The selected policy is outside this page. Browse the list to open a policy.</div>}
     {dialog && <IssuePolicy error={error} businessDate={businessDate} busy={issuing} onClose={() => setDialog(false)} onSubmit={submit} />}
   </main>;

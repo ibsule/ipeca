@@ -48,12 +48,11 @@ export interface Journal {
   lines: { account: string; side: string; amount: string }[];
 }
 
-export interface IssueRequest {
+/** Saved verbatim for retries, including the policy version and effective date originally submitted. */
+export interface PolicyRequest {
   key: string;
-  body: {
-    effectiveDate: string;
-    vehicles: { itemId: string; sumInsured: string }[];
-  };
+  path?: string;
+  body: Record<string, unknown>;
 }
 
 /** Preserves the HTTP status so callers can distinguish rejected writes from uncertain delivery. */

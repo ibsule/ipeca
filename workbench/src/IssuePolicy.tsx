@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { date } from './api';
-import type { IssueRequest } from './api';
+import type { PolicyRequest } from './api';
 
 /** Collects coverage inputs. The API remains authoritative for the calculated premium. */
 export function IssuePolicy({ businessDate, busy, error, onClose, onSubmit }: {
-  businessDate: string; busy: boolean; error: string; onClose: () => void; onSubmit: (request: IssueRequest) => Promise<void>;
+  businessDate: string; busy: boolean; error: string; onClose: () => void; onSubmit: (request: PolicyRequest) => Promise<void>;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [amount, setAmount] = useState('7300000.00');
@@ -14,6 +14,7 @@ export function IssuePolicy({ businessDate, busy, error, onClose, onSubmit }: {
     event.preventDefault();
     void onSubmit({
       key: crypto.randomUUID(),
+      path: 'policy/policies',
       body: { effectiveDate: businessDate, vehicles: [{ itemId: crypto.randomUUID(), sumInsured: amount }] },
     });
   }

@@ -21,10 +21,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.Comparator;
 import java.util.HexFormat;
@@ -39,15 +37,14 @@ import java.util.UUID;
 @Service
 public class PolicyTransactions {
 
-    private static final ZoneId BUSINESS_ZONE = ZoneId.of("Africa/Lagos");
     private final PolicyOperationStore store;
-    private final Clock clock;
+    private final BusinessCalendar calendar;
     private final MotorRatingRule ratingRule;
     private final PremiumTimelineCalculator calculator = new PremiumTimelineCalculator();
 
-    public PolicyTransactions(PolicyOperationStore store, Clock clock, MotorRatingRule ratingRule) {
+    public PolicyTransactions(PolicyOperationStore store, BusinessCalendar calendar, MotorRatingRule ratingRule) {
         this.store = store;
-        this.clock = clock;
+        this.calendar = calendar;
         this.ratingRule = ratingRule;
     }
 
@@ -71,7 +68,7 @@ public class PolicyTransactions {
             return replay.orElseThrow();
         }
 
-        Instant acceptedAt = businessTime(effectiveDate);
+        Instant acceptedAt = businessTime(actor, effectiveDate);
 
         PolicySnapshot candidate = new PolicySnapshot(
                 UUID.randomUUID(), 1, new CoveragePeriod(effectiveDate, effectiveDate.plusYears(1)),
@@ -116,7 +113,7 @@ public class PolicyTransactions {
             throw new ChangeConflict("Policy already has a pending operation");
         }
 
-        Instant acceptedAt = businessTime(change.effectiveDate());
+        Instant acceptedAt = businessTime(actor, change.effectiveDate());
         PolicyTimeline timeline = timeline(store.finalizedVersions(policyId, policy.authoritativeVersion()));
         if (timeline.cancellationDate().isPresent()) {
             throw new ChangeConflict("Policy is cancelled");
@@ -211,8 +208,8 @@ public class PolicyTransactions {
         return Optional.of(store.findOperation(actor, claim.operationId()).orElseThrow());
     }
 
-    private Instant businessTime(LocalDate effectiveDate) {
-        LocalDate businessDate = clock.instant().atZone(BUSINESS_ZONE).toLocalDate();
+    private Instant businessTime(PolicyActor actor, LocalDate effectiveDate) {
+        LocalDate businessDate = calendar.today(actor);
         if (!effectiveDate.equals(businessDate)) {
             throw new IllegalArgumentException("The effective date must be the current Lagos business date");
         }

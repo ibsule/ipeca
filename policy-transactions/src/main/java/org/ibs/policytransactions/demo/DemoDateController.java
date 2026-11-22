@@ -1,6 +1,8 @@
 package org.ibs.policytransactions.demo;
 
 import org.springframework.context.annotation.Profile;
+import org.ibs.policytransactions.application.BusinessCalendar;
+import org.ibs.policytransactions.application.PolicyActor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -18,16 +20,16 @@ import java.time.LocalDate;
 @Profile("demo")
 class DemoDateController {
 
-    private final DemoClock clock;
+    private final BusinessCalendar calendar;
 
-    DemoDateController(DemoClock clock) {
-        this.clock = clock;
+    DemoDateController(BusinessCalendar calendar) {
+        this.calendar = calendar;
     }
 
     /** Lets the workbench display the effective date accepted by the local demo. */
     @GetMapping("/demo/business-date")
-    BusinessDate date() {
-        return new BusinessDate(LocalDate.now(clock));
+    BusinessDate date(@AuthenticationPrincipal Jwt actor) {
+        return new BusinessDate(calendar.today(identity(actor)));
     }
 
     @PutMapping("/demo/business-date")
@@ -36,7 +38,15 @@ class DemoDateController {
         if (request.date() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "date is required");
         }
-        clock.businessDate(request.date());
+        try {
+            calendar.setDemoDate(identity(actor), request.date());
+        } catch (IllegalArgumentException exception) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, exception.getMessage());
+        }
+    }
+
+    private static PolicyActor identity(Jwt actor) {
+        return new PolicyActor(actor.getClaimAsString("iss"), actor.getSubject());
     }
 
     /** The new business date in the Lagos calendar. */

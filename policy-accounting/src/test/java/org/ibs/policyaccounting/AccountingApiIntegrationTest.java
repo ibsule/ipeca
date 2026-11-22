@@ -39,6 +39,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -49,6 +50,7 @@ class AccountingApiIntegrationTest {
     private static final String ISSUER = "https://issuer.ipeca.test/realms/ipeca";
     private static final String AUDIENCE = "policy-accounting";
     private static final RSAKey SIGNING_KEY = signingKey();
+    private static final AtomicReference<UUID> READABLE_POLICY = new AtomicReference<>();
     private static final HttpServer KEYS = keyServer();
 
     @LocalServerPort
@@ -65,6 +67,7 @@ class AccountingApiIntegrationTest {
 
     @DynamicPropertySource
     static void issuerProperties(DynamicPropertyRegistry registry) {
+        registry.add("ipeca.policy-base-url", () -> "http://127.0.0.1:" + KEYS.getAddress().getPort());
         String jwt = "spring.security.oauth2.resourceserver.jwt.";
         registry.add(jwt + "issuer-uri", () -> ISSUER);
         registry.add(jwt + "audiences[0]", () -> AUDIENCE);
@@ -143,6 +146,28 @@ class AccountingApiIntegrationTest {
     }
 
     @Test
+    void ownerReadersCanOnlyReadStatementsAndJournalsVerifiedByThePolicyApi() throws Exception {
+        UUID owned = UUID.randomUUID();
+        UUID other = UUID.randomUUID();
+        UUID ownOperation = UUID.randomUUID();
+        UUID otherOperation = UUID.randomUUID();
+        accounting.post(PostingRequest.premium(ownOperation, owned, LocalDate.parse("2027-01-01"), new BigDecimal("1000.00")));
+        accounting.post(PostingRequest.premium(otherOperation, other, LocalDate.parse("2027-01-01"), new BigDecimal("2000.00")));
+        READABLE_POLICY.set(owned);
+        String reader = token(AUDIENCE, "accounting.own.read");
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            assertEquals(200, send(client, "/policies/" + owned + "/statement", reader, null).statusCode());
+            assertEquals(404, send(client, "/policies/" + other + "/statement", reader, null).statusCode());
+            assertEquals(200, send(client, "/journals/" + ownOperation, reader, null).statusCode());
+            assertEquals(404, send(client, "/journals/" + otherOperation, reader, null).statusCode());
+            assertEquals(403, send(client, "/policies/" + owned + "/corrections", reader, "{}").statusCode());
+            assertEquals(403, send(client, "/actuator/metrics", reader, null).statusCode());
+        } finally {
+            READABLE_POLICY.set(null);
+        }
+    }
+
+    @Test
     void probesArePublicAndDeliveryMetricsRequireReadPermission() throws Exception {
         deliveryMetrics.refresh();
         try (HttpClient client = HttpClient.newHttpClient()) {
@@ -208,6 +233,16 @@ class AccountingApiIntegrationTest {
                     exchange.sendResponseHeaders(200, jwks.length);
                     exchange.getResponseBody().write(jwks);
                 }
+            });
+            server.createContext("/policies/", exchange -> {
+                UUID readable = READABLE_POLICY.get();
+                boolean allowed = readable != null && exchange.getRequestURI().getPath().equals("/policies/" + readable)
+                        && exchange.getRequestHeaders().getFirst("Authorization") != null;
+                byte[] body = (allowed ? "{\"policyId\":\"" + readable + "\"}" : "{}").getBytes(StandardCharsets.UTF_8);
+                exchange.getResponseHeaders().set("Content-Type", "application/json");
+                exchange.sendResponseHeaders(allowed ? 200 : 404, body.length);
+                exchange.getResponseBody().write(body);
+                exchange.close();
             });
             server.start();
             return server;

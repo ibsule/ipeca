@@ -29,8 +29,9 @@ import java.util.Set;
 class AccountingApiSecurity {
 
     private static final String READ = "accounting.read";
+    private static final String OWN_READ = "accounting.own.read";
     private static final String CORRECT = "accounting.correct";
-    private static final Set<String> ROLES = Set.of(READ, CORRECT);
+    private static final Set<String> ROLES = Set.of(READ, OWN_READ, CORRECT);
 
     @Bean
     SecurityFilterChain accountingSecurity(HttpSecurity http) throws Exception {
@@ -46,7 +47,7 @@ class AccountingApiSecurity {
                                 "/actuator/health/liveness", "/actuator/health/readiness").permitAll()
                         .requestMatchers(HttpMethod.GET, "/actuator/metrics", "/actuator/metrics/**")
                             .hasAuthority(READ)
-                        .requestMatchers(HttpMethod.GET, "/policies/*/statement", "/journals/*").hasAuthority(READ)
+                        .requestMatchers(HttpMethod.GET, "/policies/*/statement", "/journals/*").hasAnyAuthority(READ, OWN_READ)
                         .requestMatchers(HttpMethod.POST, "/policies/*/corrections").hasAuthority(CORRECT)
                         .requestMatchers(HttpMethod.GET,
                                 "/v3/api-docs", "/v3/api-docs/**", "/v3/api-docs.yaml",
