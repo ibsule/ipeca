@@ -1,39 +1,88 @@
+# Fixed credentials and loopback ports are for the local learning environment.
+x-api: &api
+  restart: unless-stopped
+  mem_limit: 512m
+  depends_on:
+    policy-db:
+      condition: service_healthy
+    rabbitmq:
+      condition: service_healthy
+    keycloak:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/actuator/health/readiness"]
+    interval: 10s
+    timeout: 5s
+    retries: 12
+    start_period: 90s
+
+x-api-environment: &api-environment
+  SPRING_PROFILES_ACTIVE: local,demo
+  SERVER_ADDRESS: 0.0.0.0
+  SERVER_PORT: 8080
+  JAVA_TOOL_OPTIONS: -Xms64m -Xmx256m
+  SPRING_RABBITMQ_HOST: rabbitmq
+  SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://127.0.0.1:8180/realms/ipeca
+  SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/ipeca/protocol/openid-connect/certs
+  IPECA_MESSAGING_ENABLED: "true"
+
 services:
   policy-db:
     image: postgres:18
+    restart: unless-stopped
+    mem_limit: 512m
     environment:
-      POSTGRES_DB: ipeca_policy_transactions
-      POSTGRES_PASSWORD_FILE: /run/secrets/policy_db_bootstrap
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: ipeca-local-postgres
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
-      - policy-db-data:/var/lib/postgresql
-      - ./infra/postgres/01-bootstrap-policy.sh:/docker-entrypoint-initdb.d/01-bootstrap-policy.sh:ro
-    secrets:
-      - policy_db_bootstrap
-      - policy_db_migrator
-      - policy_db_runtime
+      - stack-postgres-data:/var/lib/postgresql
+      - ./infra/postgres/bootstrap-local.sql:/docker-entrypoint-initdb.d/01-bootstrap.sql:ro
     healthcheck:
-      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "ipeca_policy_app", "-d", "ipeca_policy_transactions"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d postgres"]
       interval: 5s
       timeout: 3s
-      retries: 12
+      retries: 20
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.8.1
-    profiles: [ "auth" ]
-    command: [ "start-dev" ]
+    command: ["start-dev", "--import-realm"]
+    restart: unless-stopped
+    mem_limit: 1g
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: ipeca-admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: password
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://policy-db:5432/ipeca_keycloak
+      KC_DB_USERNAME: ipeca_keycloak
+      KC_DB_PASSWORD: ipeca-local-keycloak
+      KC_HEALTH_ENABLED: "true"
+      KC_HOSTNAME: http://127.0.0.1:8180
+      JAVA_OPTS_KC_HEAP: -Xms128m -Xmx512m
     ports:
       - "127.0.0.1:8180:8080"
     volumes:
-      - keycloak-data:/opt/keycloak/data
+      - ./infra/keycloak/ipeca-realm.json:/opt/keycloak/data/import/ipeca-realm.json:ro
+    depends_on:
+      policy-db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - "exec 3<>/dev/tcp/127.0.0.1/9000; printf 'GET /health/ready HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3; head -n 1 <&3 | grep -q ' 200 '"
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
 
   rabbitmq:
     image: rabbitmq:4.3.7-management
     hostname: ipeca-rabbitmq
+    restart: unless-stopped
+    mem_limit: 512m
     environment:
       RABBITMQ_DEFAULT_USER: ipeca
       RABBITMQ_DEFAULT_PASS: ipeca-local-rabbit
@@ -42,17 +91,36 @@ services:
       - "127.0.0.1:5672:5672"
       - "127.0.0.1:15672:15672"
     volumes:
-      - rabbitmq-data:/var/lib/rabbitmq
+      - stack-rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "gosu", "rabbitmq", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 30s
+
+  policy-transactions:
+    <<: *api
+    build: ./policy-transactions
+    ports:
+      - "127.0.0.1:9080:8080"
+    environment:
+      <<: *api-environment
+      IPECA_DB_URL: jdbc:postgresql://policy-db:5432/ipeca_policy_transactions
+      IPECA_DB_PASSWORD: ipeca-local-app
+      IPECA_DB_MIGRATOR_PASSWORD: ipeca-local-migrator
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_AUDIENCES: policy-transactions
+
+  policy-accounting:
+    <<: *api
+    build: ./policy-accounting
+    ports:
+      - "127.0.0.1:9081:8080"
+    environment:
+      <<: *api-environment
+      SPRING_DATASOURCE_URL: jdbc:postgresql://policy-db:5432/ipeca_policy_accounting
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_AUDIENCES: policy-accounting
 
 volumes:
-  policy-db-data:
-  keycloak-data:
-  rabbitmq-data:
-
-secrets:
-  policy_db_bootstrap:
-    file: ./.secrets/policy-db-bootstrap.txt
-  policy_db_migrator:
-    file: ./.secrets/policy-db-migrator.txt
-  policy_db_runtime:
-    file: ./.secrets/policy-db-runtime.txt
+  stack-postgres-data:
+  stack-rabbitmq-data:

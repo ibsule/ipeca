@@ -1,0 +1,172 @@
+{
+  "realm": "ipeca",
+  "enabled": true,
+  "displayName": "IPECA Local",
+  "registrationAllowed": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "policy.issue"
+      },
+      {
+        "name": "policy.read"
+      },
+      {
+        "name": "policy.endorse"
+      },
+      {
+        "name": "policy.cancel"
+      },
+      {
+        "name": "accounting.read"
+      },
+      {
+        "name": "accounting.correct"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "ipeca-demo-cli",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "ipeca-local-policy-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "defaultClientScopes": [
+        "roles"
+      ],
+      "protocolMappers": [
+        {
+          "name": "policy-transactions-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "policy-transactions",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "ipeca-accounting-cli",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "ipeca-local-accounting-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "defaultClientScopes": [
+        "roles"
+      ],
+      "protocolMappers": [
+        {
+          "name": "policy-accounting-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "policy-accounting",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "ipeca-workbench",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8080/*",
+        "http://127.0.0.1:8080/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8080",
+        "http://127.0.0.1:8080"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": [
+        "roles",
+        "profile",
+        "email"
+      ],
+      "protocolMappers": [
+        {
+          "name": "policy-transactions-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "policy-transactions",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "policy-accounting-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "policy-accounting",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-ipeca-demo-cli",
+      "enabled": true,
+      "serviceAccountClientId": "ipeca-demo-cli",
+      "realmRoles": [
+        "policy.issue",
+        "policy.read",
+        "policy.endorse",
+        "policy.cancel"
+      ]
+    },
+    {
+      "username": "service-account-ipeca-accounting-cli",
+      "enabled": true,
+      "serviceAccountClientId": "ipeca-accounting-cli",
+      "realmRoles": [
+        "accounting.read",
+        "accounting.correct"
+      ]
+    },
+    {
+      "username": "ipeca-demo",
+      "enabled": true,
+      "email": "demo@ipeca.example",
+      "emailVerified": true,
+      "firstName": "IPECA",
+      "lastName": "Demo",
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipeca-local-demo",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "policy.issue",
+        "policy.read",
+        "policy.endorse",
+        "policy.cancel",
+        "accounting.read",
+        "accounting.correct"
+      ]
+    }
+  ]
+}

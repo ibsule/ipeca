@@ -4,8 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="docs: add local swagger ui and scalar docs to both services">
+    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="docs: document keycloak bearer authentication in both api specs">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-accounting/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/policy-accounting/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/Dockerfile" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,8 +39,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Record" />
-        <option value="Class" />
         <option value="JUnit5 Test Class" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -57,61 +60,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000000001588" />
-      <entry key="S10" value="1.0000009341499514" />
-      <entry key="S30" value="1.0319630814426672" />
-      <entry key="S60" value="1.4373952289575382" />
-      <entry key="M2" value="2.6197489985000244" />
-      <entry key="M5" value="4.800983988014282" />
-      <entry key="M10" value="8.663598943738226" />
-      <entry key="M15" value="13.324279131792666" />
-      <entry key="M30" value="24.753632901521847" />
-      <entry key="H1" value="36.7923979239225" />
-      <entry key="H2" value="46.10138728092932" />
-      <entry key="H4" value="52.46595906454508" />
-      <entry key="D1" value="177.61013340098322" />
-      <entry key="W1" value="801.6941471909269" />
+      <entry key="MS100" value="1.5246681700905462" />
+      <entry key="MS500" value="3.8580583069573664" />
+      <entry key="S2" value="7.278886313551865" />
+      <entry key="S5" value="9.112287567961918" />
+      <entry key="S10" value="9.964474977274289" />
+      <entry key="S30" value="10.631127087514619" />
+      <entry key="S60" value="10.812359239422603" />
+      <entry key="M2" value="10.90535891912835" />
+      <entry key="M5" value="10.961944021483294" />
+      <entry key="M10" value="10.980938535391632" />
+      <entry key="M15" value="10.987284901736725" />
+      <entry key="M30" value="10.993638719207594" />
+      <entry key="H1" value="10.99682471468166" />
+      <entry key="H2" value="11.018224048642299" />
+      <entry key="H4" value="12.130692666743094" />
+      <entry key="D1" value="105.88411079353845" />
+      <entry key="W1" value="745.6632679810292" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.443209708597264E-10" />
-      <entry key="MS500" value="0.010761328487368263" />
-      <entry key="S2" value="0.3220820131561957" />
-      <entry key="S5" value="0.63560395196301" />
-      <entry key="S10" value="0.7972477356273958" />
-      <entry key="S30" value="0.9272519702575923" />
-      <entry key="S60" value="0.9629392355572279" />
-      <entry key="M2" value="0.9813196809140042" />
-      <entry key="M5" value="1.0105692920202176" />
-      <entry key="M10" value="1.183330280064624" />
-      <entry key="M15" value="1.4424964558756301" />
-      <entry key="M30" value="2.257420327669187" />
-      <entry key="H1" value="3.3841348188660207" />
-      <entry key="H2" value="4.409147884656297" />
-      <entry key="H4" value="5.140166260948438" />
-      <entry key="D1" value="13.638051452548526" />
-      <entry key="W1" value="74.03671472191402" />
+      <entry key="MS100" value="2.413637545583892E-11" />
+      <entry key="MS500" value="0.007525483547032408" />
+      <entry key="S2" value="0.29453275698718884" />
+      <entry key="S5" value="0.6132724298305754" />
+      <entry key="S10" value="0.783117123954377" />
+      <entry key="S30" value="0.9217410022338596" />
+      <entry key="S60" value="0.9600734358547058" />
+      <entry key="M2" value="0.9798333714743063" />
+      <entry key="M5" value="0.9918840135549271" />
+      <entry key="M10" value="0.9959337395404014" />
+      <entry key="M15" value="0.9972873192017406" />
+      <entry key="M30" value="0.9986427385215605" />
+      <entry key="H1" value="0.999321645941384" />
+      <entry key="H2" value="1.0013673037355832" />
+      <entry key="H4" value="1.100962597807786" />
+      <entry key="D1" value="8.086026143842323" />
+      <entry key="W1" value="68.4257821802743" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.6263620457735674E-10" />
-      <entry key="MS500" value="0.01407424883869254" />
-      <entry key="S2" value="0.5591102659903816" />
-      <entry key="S5" value="1.197531280468913" />
-      <entry key="S10" value="1.5468058079518303" />
-      <entry key="S30" value="1.8675768852801957" />
-      <entry key="S60" value="2.3533871846006047" />
-      <entry key="M2" value="3.5772749795289984" />
-      <entry key="M5" value="5.801859670073647" />
-      <entry key="M10" value="9.84164961116532" />
-      <entry key="M15" value="14.762810998209464" />
-      <entry key="M30" value="27.008348901644485" />
-      <entry key="H1" value="40.17467232327871" />
-      <entry key="H2" value="50.50937235041941" />
-      <entry key="H4" value="57.60546197704645" />
-      <entry key="D1" value="191.24784134651892" />
-      <entry key="W1" value="875.7305676240549" />
+      <entry key="MS100" value="1.4086798978222617" />
+      <entry key="MS500" value="3.7946089275260415" />
+      <entry key="S2" value="7.423031961836143" />
+      <entry key="S5" value="9.595857368592194" />
+      <entry key="S10" value="10.662618878051115" />
+      <entry key="S30" value="11.518848247790267" />
+      <entry key="S60" value="11.754619312516741" />
+      <entry key="M2" value="11.876077236078453" />
+      <entry key="M5" value="11.950131012804377" />
+      <entry key="M10" value="11.975015179923794" />
+      <entry key="M15" value="11.983332243814253" />
+      <entry key="M30" value="11.991660510706504" />
+      <entry key="H1" value="11.995835646922854" />
+      <entry key="H2" value="12.019435484804308" />
+      <entry key="H4" value="13.231564471703898" />
+      <entry key="D1" value="113.96994542282424" />
+      <entry key="W1" value="814.0887802795789" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -235,6 +238,7 @@
     <MESSAGE value="chore(policy-accounting)connect policy changes to cccounting through durable rabbitmq messages" />
     <MESSAGE value="chore: add the scripted policy lifecycle demo and isolated demo clock" />
     <MESSAGE value="docs: add local swagger ui and scalar docs to both services" />
-    <option name="LAST_COMMIT_MESSAGE" value="docs: add local swagger ui and scalar docs to both services" />
+    <MESSAGE value="docs: document keycloak bearer authentication in both api specs" />
+    <option name="LAST_COMMIT_MESSAGE" value="docs: document keycloak bearer authentication in both api specs" />
   </component>
 </project>
