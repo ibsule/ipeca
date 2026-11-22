@@ -123,6 +123,33 @@ public class PolicyOperationStore {
                 .update();
     }
 
+    /** Lists the latest operation per policy issued by the caller, including pending issuance. */
+    public List<PolicyOperation> listPolicies(PolicyActor actor, int limit, int offset) {
+        return jdbc.sql("""
+                SELECT latest.operation_id, latest.policy_id, latest.candidate_version, latest.status,
+                       latest.effective_date, latest.accepted_at, latest.adjustment
+                FROM policy_transactions.policy_operations issuance
+                JOIN LATERAL (
+                    SELECT o.* FROM policy_transactions.policy_operations o
+                    WHERE o.policy_id = issuance.policy_id
+                    ORDER BY o.candidate_version DESC LIMIT 1
+                ) latest ON true
+                WHERE issuance.operation_type = 'ISSUE'
+                  AND issuance.actor_issuer = :issuer AND issuance.actor_subject = :subject
+                ORDER BY issuance.accepted_at DESC, issuance.policy_id
+                LIMIT :limit OFFSET :offset
+                """)
+                .param("issuer", actor.issuer()).param("subject", actor.subject())
+                .param("limit", limit).param("offset", offset)
+                .query((rs, row) -> new PolicyOperation(
+                        rs.getObject("operation_id", UUID.class), rs.getObject("policy_id", UUID.class),
+                        rs.getLong("candidate_version"), rs.getString("status"),
+                        rs.getObject("effective_date", LocalDate.class),
+                        rs.getObject("accepted_at", OffsetDateTime.class).toInstant(),
+                        new Money(rs.getBigDecimal("adjustment"))))
+                .list();
+    }
+
     public Optional<PolicyOperation> findOperation(PolicyActor actor, UUID operationId) {
         return jdbc.sql("""
                 SELECT operation_id, policy_id, candidate_version, status,

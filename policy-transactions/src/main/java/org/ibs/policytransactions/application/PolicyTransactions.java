@@ -147,6 +147,14 @@ public class PolicyTransactions {
         return operation;
     }
 
+    /** Returns a bounded page of the caller's policies using their latest operation receipts. */
+    public List<PolicyOperation> listPolicies(PolicyActor actor, int limit, int offset) {
+        if (limit < 1 || limit > 100 || offset < 0) {
+            throw new IllegalArgumentException("limit must be between 1 and 100 and offset must be nonnegative");
+        }
+        return store.listPolicies(actor, limit, offset);
+    }
+
     public PolicyHistory history(PolicyActor actor, UUID policyId) {
         OwnedPolicy policy = store.findOwnedPolicy(actor, policyId).orElseThrow(PolicyNotFound::new);
         List<PolicyHistory.Version> versions = policy.authoritativeVersion() == null

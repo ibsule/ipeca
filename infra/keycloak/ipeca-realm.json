@@ -36,6 +36,7 @@
       "standardFlowEnabled": false,
       "directAccessGrantsEnabled": false,
       "defaultClientScopes": [
+        "basic",
         "roles"
       ],
       "protocolMappers": [
@@ -61,6 +62,7 @@
       "standardFlowEnabled": false,
       "directAccessGrantsEnabled": false,
       "defaultClientScopes": [
+        "basic",
         "roles"
       ],
       "protocolMappers": [
@@ -95,6 +97,7 @@
         "pkce.code.challenge.method": "S256"
       },
       "defaultClientScopes": [
+        "basic",
         "roles",
         "profile",
         "email"

@@ -4,11 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="docs: document keycloak bearer authentication in both api specs">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="e98e59f0-a4d9-4d49-b2cb-181a2d05ac1a" name="Changes" comment="make the local backend stack reproducible with docker compose">
       <change beforePath="$PROJECT_DIR$/compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/policy-accounting/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/policy-accounting/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/policy-transactions/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infra/keycloak/ipeca-realm.json" beforeDir="false" afterPath="$PROJECT_DIR$/infra/keycloak/ipeca-realm.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/application/PolicyTransactions.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/application/PolicyTransactions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/demo/DemoDateController.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/demo/DemoDateController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/persistence/PolicyOperationStore.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/persistence/PolicyOperationStore.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/security/PolicyApiSecurity.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/security/PolicyApiSecurity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/web/PolicyTransactionsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/main/java/org/ibs/policytransactions/web/PolicyTransactionsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/policy-transactions/src/test/java/org/ibs/policytransactions/PolicyIssuanceIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/policy-transactions/src/test/java/org/ibs/policytransactions/PolicyIssuanceIntegrationTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -60,61 +64,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.5246681700905462" />
-      <entry key="MS500" value="3.8580583069573664" />
-      <entry key="S2" value="7.278886313551865" />
-      <entry key="S5" value="9.112287567961918" />
-      <entry key="S10" value="9.964474977274289" />
-      <entry key="S30" value="10.631127087514619" />
-      <entry key="S60" value="10.812359239422603" />
-      <entry key="M2" value="10.90535891912835" />
-      <entry key="M5" value="10.961944021483294" />
-      <entry key="M10" value="10.980938535391632" />
-      <entry key="M15" value="10.987284901736725" />
-      <entry key="M30" value="10.993638719207594" />
-      <entry key="H1" value="10.99682471468166" />
-      <entry key="H2" value="11.018224048642299" />
-      <entry key="H4" value="12.130692666743094" />
-      <entry key="D1" value="105.88411079353845" />
-      <entry key="W1" value="745.6632679810292" />
+      <entry key="MS100" value="1.0000000038834875" />
+      <entry key="MS500" value="1.020827090505362" />
+      <entry key="S2" value="1.816195971125493" />
+      <entry key="S5" value="4.795126561421452" />
+      <entry key="S10" value="7.91057738345632" />
+      <entry key="S30" value="11.496606547138981" />
+      <entry key="S60" value="12.676886969933237" />
+      <entry key="M2" value="13.319512124871062" />
+      <entry key="M5" value="13.723115660921286" />
+      <entry key="M10" value="13.860763820733535" />
+      <entry key="M15" value="13.906998497164903" />
+      <entry key="M30" value="13.953410321534442" />
+      <entry key="H1" value="13.976689163238799" />
+      <entry key="H2" value="14.008134744263609" />
+      <entry key="H4" value="15.125192357522852" />
+      <entry key="D1" value="108.87680696434612" />
+      <entry key="W1" value="748.6559979368391" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.413637545583892E-11" />
-      <entry key="MS500" value="0.007525483547032408" />
-      <entry key="S2" value="0.29453275698718884" />
-      <entry key="S5" value="0.6132724298305754" />
-      <entry key="S10" value="0.783117123954377" />
-      <entry key="S30" value="0.9217410022338596" />
-      <entry key="S60" value="0.9600734358547058" />
-      <entry key="M2" value="0.9798333714743063" />
-      <entry key="M5" value="0.9918840135549271" />
-      <entry key="M10" value="0.9959337395404014" />
-      <entry key="M15" value="0.9972873192017406" />
-      <entry key="M30" value="0.9986427385215605" />
-      <entry key="H1" value="0.999321645941384" />
-      <entry key="H2" value="1.0013673037355832" />
-      <entry key="H4" value="1.100962597807786" />
-      <entry key="D1" value="8.086026143842323" />
-      <entry key="W1" value="68.4257821802743" />
+      <entry key="MS100" value="6.594848469155155E-37" />
+      <entry key="MS500" value="5.805517843623408E-8" />
+      <entry key="S2" value="0.015522448979958364" />
+      <entry key="S5" value="0.1889661854995648" />
+      <entry key="S10" value="0.4347024102757709" />
+      <entry key="S30" value="0.7575256616260683" />
+      <entry key="S60" value="0.8703595013705937" />
+      <entry key="M2" value="0.9329305983676353" />
+      <entry key="M5" value="0.972612249457316" />
+      <entry key="M10" value="0.986211057257683" />
+      <entry key="M15" value="0.990786114879775" />
+      <entry key="M30" value="0.9953823963080095" />
+      <entry key="H1" value="0.9976890329779692" />
+      <entry key="H2" value="1.0005489918766404" />
+      <entry key="H4" value="1.1005126555733848" />
+      <entry key="D1" value="8.085475282810018" />
+      <entry key="W1" value="68.42511623073743" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4086798978222617" />
-      <entry key="MS500" value="3.7946089275260415" />
-      <entry key="S2" value="7.423031961836143" />
-      <entry key="S5" value="9.595857368592194" />
-      <entry key="S10" value="10.662618878051115" />
-      <entry key="S30" value="11.518848247790267" />
-      <entry key="S60" value="11.754619312516741" />
-      <entry key="M2" value="11.876077236078453" />
-      <entry key="M5" value="11.950131012804377" />
-      <entry key="M10" value="11.975015179923794" />
-      <entry key="M15" value="11.983332243814253" />
-      <entry key="M30" value="11.991660510706504" />
-      <entry key="H1" value="11.995835646922854" />
-      <entry key="H2" value="12.019435484804308" />
-      <entry key="H4" value="13.231564471703898" />
-      <entry key="D1" value="113.96994542282424" />
-      <entry key="W1" value="814.0887802795789" />
+      <entry key="MS100" value="0.9726549511375759" />
+      <entry key="MS500" value="1.0151244676848785" />
+      <entry key="S2" value="1.821453969781833" />
+      <entry key="S5" value="4.942624307504177" />
+      <entry key="S10" value="8.297145592021783" />
+      <entry key="S30" value="12.225779982352845" />
+      <entry key="S60" value="13.530890094987095" />
+      <entry key="M2" value="14.24365728374035" />
+      <entry key="M5" value="14.692059313098516" />
+      <entry key="M10" value="14.845114086806534" />
+      <entry key="M15" value="14.896538140195224" />
+      <entry key="M30" value="14.948166495314801" />
+      <entry key="H1" value="14.974064335311148" />
+      <entry key="H2" value="15.008526167665666" />
+      <entry key="H4" value="16.225613343001204" />
+      <entry key="D1" value="116.96209059322433" />
+      <entry key="W1" value="817.0808442667033" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -239,6 +243,7 @@
     <MESSAGE value="chore: add the scripted policy lifecycle demo and isolated demo clock" />
     <MESSAGE value="docs: add local swagger ui and scalar docs to both services" />
     <MESSAGE value="docs: document keycloak bearer authentication in both api specs" />
-    <option name="LAST_COMMIT_MESSAGE" value="docs: document keycloak bearer authentication in both api specs" />
+    <MESSAGE value="make the local backend stack reproducible with docker compose" />
+    <option name="LAST_COMMIT_MESSAGE" value="make the local backend stack reproducible with docker compose" />
   </component>
 </project>

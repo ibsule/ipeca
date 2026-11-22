@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
@@ -39,6 +40,17 @@ public class PolicyTransactionsController {
 
     public PolicyTransactionsController(PolicyTransactions transactions) {
         this.transactions = transactions;
+    }
+
+    /** Returns the caller's policy receipts so a browser can resume pending work after reload. */
+    @GetMapping("/policies")
+    public List<OperationResponse> policies(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestParam(defaultValue = "25") int limit,
+            @RequestParam(defaultValue = "0") int offset
+    ) {
+        return transactions.listPolicies(actor(jwt), limit, offset).stream()
+                .map(OperationResponse::from).toList();
     }
 
     @PostMapping("/policies")

@@ -1,0 +1,22 @@
+{
+    auto_https off
+}
+
+:8080 {
+    log
+    encode gzip
+
+    handle_path /api/policy/* {
+        reverse_proxy policy-transactions:8080
+    }
+
+    handle_path /api/accounting/* {
+        reverse_proxy policy-accounting:8080
+    }
+
+    handle {
+        root * /srv
+        try_files {path} /index.html
+        file_server
+    }
+}

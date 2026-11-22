@@ -99,6 +99,23 @@ services:
       retries: 12
       start_period: 30s
 
+  workbench:
+    build: ./workbench
+    restart: unless-stopped
+    mem_limit: 128m
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      policy-transactions:
+        condition: service_healthy
+      policy-accounting:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
   policy-transactions:
     <<: *api
     build: ./policy-transactions

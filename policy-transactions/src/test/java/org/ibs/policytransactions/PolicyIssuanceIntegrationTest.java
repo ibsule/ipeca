@@ -218,6 +218,27 @@ class PolicyIssuanceIntegrationTest {
     }
 
     @Test
+    void policyListIsScopedToTheIssuerAndSubjectAndIncludesPendingWork() throws Exception {
+        String owner = policyToken(UUID.randomUUID().toString());
+        String other = policyToken(UUID.randomUUID().toString());
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            JsonNode issued = sendAccepted(client, issuance(
+                    UUID.randomUUID().toString(), INCEPTION, UUID.randomUUID(), "7300000", owner));
+            HttpResponse<String> own = client.send(operation("/policies", owner), HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, own.statusCode(), own.body());
+            JsonNode items = json.readTree(own.body());
+            assertEquals(1, items.size());
+            assertEquals(issued.path("operationId"), items.get(0).path("operationId"));
+            assertEquals("PENDING_ACCOUNTING", items.get(0).path("status").asText());
+            HttpResponse<String> hidden = client.send(operation("/policies", other), HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, hidden.statusCode());
+            assertEquals(0, json.readTree(hidden.body()).size());
+            assertEquals(400, client.send(operation("/policies?limit=101", owner),
+                    HttpResponse.BodyHandlers.ofString()).statusCode());
+        }
+    }
+
+    @Test
     void rejectsMissingTokensAndChecksEachEndpointsRole() throws Exception {
         String key = UUID.randomUUID().toString();
         UUID vehicle = UUID.randomUUID();
