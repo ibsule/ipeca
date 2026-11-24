@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Test ${{ matrix.service }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [policy-transactions, policy-accounting]
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_PASSWORD: ipeca-local-postgres
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      # Test jobs use disposable databases and the same roles as local development.
+      IPECA_DB_URL: jdbc:postgresql://127.0.0.1:5433/ipeca_policy_transactions
+      IPECA_DB_PASSWORD: ipeca-local-app
+      IPECA_DB_MIGRATOR_PASSWORD: ipeca-local-migrator
+      SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5433/ipeca_${{ matrix.service == 'policy-transactions' && 'policy_transactions' || 'policy_accounting' }}
+      SPRING_DATASOURCE_USERNAME: ${{ matrix.service == 'policy-transactions' && 'ipeca_policy_app' || 'ipeca_accounting_app' }}
+      SPRING_DATASOURCE_PASSWORD: ipeca-local-app
+      # API tests sign their own tokens; broker delivery is a separate stack check.
+      IPECA_MESSAGING_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+          cache-dependency-path: ${{ matrix.service }}/pom.xml
+      - name: Create databases and restricted roles
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1 < infra/postgres/bootstrap-local.sql
+      - name: Run unit and PostgreSQL integration tests
+        working-directory: ${{ matrix.service }}
+        run: bash ./mvnw --batch-mode --no-transfer-progress verify
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports-${{ matrix.service }}
+          path: ${{ matrix.service }}/target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 7
+
+  workbench:
+    name: Check and build workbench
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: workbench
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: workbench/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  images:
+    name: Build ${{ matrix.service }} image
+    needs: [backend, workbench]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [policy-transactions, policy-accounting, workbench]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Validate local Compose configuration
+        run: docker compose config --quiet
+      - name: Build image
+        env:
+          SERVICE: ${{ matrix.service }}
+        run: docker build --tag "ipeca-$SERVICE:ci" "$SERVICE"
